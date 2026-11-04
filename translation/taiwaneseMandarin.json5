@@ -60,6 +60,7 @@
             "SendRequestsButton": "傳送 API 請求",
             "GetJsonFromFilesTitle": "從本地檔案獲取 JSON",
             "RecursiveSearchCheckBox": "搜尋子目錄？",
+            "SearchPatternsBoxLabel": "輸入搜尋詞組\r\n(每行一個詞組)",
             "ChooseDirectoriesButton": "選擇目錄...",
             "DirectoriesVisitedBox": [
                 "以前訪問過的目錄..."

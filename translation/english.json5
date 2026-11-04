@@ -107,6 +107,7 @@
                 "SendRequestsButton": "Send API requests",
                 "GetJsonFromFilesTitle": "Get JSON from local files",
                 "RecursiveSearchCheckBox": "Search in subdirectories?",
+                "SearchPatternsBoxLabel": "Enter search pattern(s)\r\n(one per line)",
                 "ChooseDirectoriesButton": "Choose directory...",
                 // This is another ComboBox. There may be more than one element in this list,
                 //    but only the first element can be translated in this case.

@@ -60,9 +60,10 @@
             "Keys",
             "Values",
             "Keys and values"});
-            this.KeysValsBothBox.Location = new System.Drawing.Point(8, 21);
+            this.KeysValsBothBox.Location = new System.Drawing.Point(9, 26);
+            this.KeysValsBothBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.KeysValsBothBox.Name = "KeysValsBothBox";
-            this.KeysValsBothBox.Size = new System.Drawing.Size(133, 24);
+            this.KeysValsBothBox.Size = new System.Drawing.Size(149, 28);
             this.KeysValsBothBox.TabIndex = 5;
             this.KeysValsBothBox.Visible = false;
             this.KeysValsBothBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FindReplaceForm_KeyDown);
@@ -74,9 +75,10 @@
             this.RecursiveSearchBox.AutoSize = true;
             this.RecursiveSearchBox.Checked = true;
             this.RecursiveSearchBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.RecursiveSearchBox.Location = new System.Drawing.Point(8, 99);
+            this.RecursiveSearchBox.Location = new System.Drawing.Point(9, 124);
+            this.RecursiveSearchBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.RecursiveSearchBox.Name = "RecursiveSearchBox";
-            this.RecursiveSearchBox.Size = new System.Drawing.Size(141, 20);
+            this.RecursiveSearchBox.Size = new System.Drawing.Size(166, 24);
             this.RecursiveSearchBox.TabIndex = 8;
             this.RecursiveSearchBox.Text = "Recursive &search?";
             this.RecursiveSearchBox.UseVisualStyleBackColor = true;
@@ -87,18 +89,19 @@
             // 
             this.FindReplaceFormTitle.AutoSize = true;
             this.FindReplaceFormTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FindReplaceFormTitle.Location = new System.Drawing.Point(83, 9);
+            this.FindReplaceFormTitle.Location = new System.Drawing.Point(93, 11);
             this.FindReplaceFormTitle.Name = "FindReplaceFormTitle";
-            this.FindReplaceFormTitle.Size = new System.Drawing.Size(201, 22);
+            this.FindReplaceFormTitle.Size = new System.Drawing.Size(239, 26);
             this.FindReplaceFormTitle.TabIndex = 13;
             this.FindReplaceFormTitle.Text = "Find/replace in JSON";
             // 
             // FindButton
             // 
             this.FindButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.FindButton.Location = new System.Drawing.Point(87, 359);
+            this.FindButton.Location = new System.Drawing.Point(98, 449);
+            this.FindButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.FindButton.Name = "FindButton";
-            this.FindButton.Size = new System.Drawing.Size(86, 23);
+            this.FindButton.Size = new System.Drawing.Size(97, 29);
             this.FindButton.TabIndex = 11;
             this.FindButton.Text = "Find all";
             this.FindButton.UseVisualStyleBackColor = true;
@@ -108,9 +111,10 @@
             // ReplaceButton
             // 
             this.ReplaceButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.ReplaceButton.Location = new System.Drawing.Point(187, 359);
+            this.ReplaceButton.Location = new System.Drawing.Point(210, 449);
+            this.ReplaceButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.ReplaceButton.Name = "ReplaceButton";
-            this.ReplaceButton.Size = new System.Drawing.Size(97, 23);
+            this.ReplaceButton.Size = new System.Drawing.Size(109, 29);
             this.ReplaceButton.TabIndex = 12;
             this.ReplaceButton.Text = "Replace all";
             this.ReplaceButton.UseVisualStyleBackColor = true;
@@ -119,9 +123,10 @@
             // 
             // FindTextBox
             // 
-            this.FindTextBox.Location = new System.Drawing.Point(31, 52);
+            this.FindTextBox.Location = new System.Drawing.Point(35, 65);
+            this.FindTextBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.FindTextBox.Name = "FindTextBox";
-            this.FindTextBox.Size = new System.Drawing.Size(196, 22);
+            this.FindTextBox.Size = new System.Drawing.Size(220, 26);
             this.FindTextBox.TabIndex = 0;
             this.FindTextBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FindReplaceForm_KeyDown);
             this.FindTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_KeyPress);
@@ -130,9 +135,9 @@
             // FindTextBoxLabel
             // 
             this.FindTextBoxLabel.AutoSize = true;
-            this.FindTextBoxLabel.Location = new System.Drawing.Point(242, 55);
+            this.FindTextBoxLabel.Location = new System.Drawing.Point(272, 69);
             this.FindTextBoxLabel.Name = "FindTextBoxLabel";
-            this.FindTextBoxLabel.Size = new System.Drawing.Size(42, 16);
+            this.FindTextBoxLabel.Size = new System.Drawing.Size(52, 20);
             this.FindTextBoxLabel.TabIndex = 14;
             this.FindTextBoxLabel.Text = "Find...";
             // 
@@ -141,9 +146,10 @@
             this.RegexBox.AutoSize = true;
             this.RegexBox.Checked = true;
             this.RegexBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.RegexBox.Location = new System.Drawing.Point(8, 59);
+            this.RegexBox.Location = new System.Drawing.Point(9, 74);
+            this.RegexBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.RegexBox.Name = "RegexBox";
-            this.RegexBox.Size = new System.Drawing.Size(182, 20);
+            this.RegexBox.Size = new System.Drawing.Size(214, 24);
             this.RegexBox.TabIndex = 6;
             this.RegexBox.Text = "Use re&gular expressions?";
             this.RegexBox.UseVisualStyleBackColor = true;
@@ -154,9 +160,10 @@
             // MathBox
             // 
             this.MathBox.AutoSize = true;
-            this.MathBox.Location = new System.Drawing.Point(201, 59);
+            this.MathBox.Location = new System.Drawing.Point(245, 74);
+            this.MathBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.MathBox.Name = "MathBox";
-            this.MathBox.Size = new System.Drawing.Size(127, 20);
+            this.MathBox.Size = new System.Drawing.Size(151, 24);
             this.MathBox.TabIndex = 7;
             this.MathBox.Text = "&Math expression";
             this.MathBox.UseVisualStyleBackColor = true;
@@ -166,9 +173,10 @@
             // 
             // ReplaceTextBox
             // 
-            this.ReplaceTextBox.Location = new System.Drawing.Point(31, 91);
+            this.ReplaceTextBox.Location = new System.Drawing.Point(35, 114);
+            this.ReplaceTextBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.ReplaceTextBox.Name = "ReplaceTextBox";
-            this.ReplaceTextBox.Size = new System.Drawing.Size(196, 22);
+            this.ReplaceTextBox.Size = new System.Drawing.Size(220, 26);
             this.ReplaceTextBox.TabIndex = 2;
             this.ReplaceTextBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FindReplaceForm_KeyDown);
             this.ReplaceTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_KeyPress);
@@ -177,18 +185,18 @@
             // ReplaceTextBoxLabel
             // 
             this.ReplaceTextBoxLabel.AutoSize = true;
-            this.ReplaceTextBoxLabel.Location = new System.Drawing.Point(242, 94);
+            this.ReplaceTextBoxLabel.Location = new System.Drawing.Point(272, 118);
             this.ReplaceTextBoxLabel.Name = "ReplaceTextBoxLabel";
-            this.ReplaceTextBoxLabel.Size = new System.Drawing.Size(93, 16);
+            this.ReplaceTextBoxLabel.Size = new System.Drawing.Size(112, 20);
             this.ReplaceTextBoxLabel.TabIndex = 15;
             this.ReplaceTextBoxLabel.Text = "Replace with...";
             // 
             // KeysValsBothBoxLabel
             // 
             this.KeysValsBothBoxLabel.AutoSize = true;
-            this.KeysValsBothBoxLabel.Location = new System.Drawing.Point(152, 24);
+            this.KeysValsBothBoxLabel.Location = new System.Drawing.Point(171, 30);
             this.KeysValsBothBoxLabel.Name = "KeysValsBothBoxLabel";
-            this.KeysValsBothBoxLabel.Size = new System.Drawing.Size(160, 16);
+            this.KeysValsBothBoxLabel.Size = new System.Drawing.Size(188, 20);
             this.KeysValsBothBoxLabel.TabIndex = 18;
             this.KeysValsBothBoxLabel.Text = "Search in keys or values?";
             this.KeysValsBothBoxLabel.Visible = false;
@@ -197,9 +205,10 @@
             // 
             this.RootTextBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
             this.RootTextBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.HistoryList;
-            this.RootTextBox.Location = new System.Drawing.Point(31, 130);
+            this.RootTextBox.Location = new System.Drawing.Point(35, 162);
+            this.RootTextBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.RootTextBox.Name = "RootTextBox";
-            this.RootTextBox.Size = new System.Drawing.Size(196, 22);
+            this.RootTextBox.Size = new System.Drawing.Size(220, 26);
             this.RootTextBox.TabIndex = 3;
             this.RootTextBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FindReplaceForm_KeyDown);
             this.RootTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_KeyPress);
@@ -208,9 +217,9 @@
             // RootTextBoxLabel
             // 
             this.RootTextBoxLabel.AutoSize = true;
-            this.RootTextBoxLabel.Location = new System.Drawing.Point(242, 133);
+            this.RootTextBoxLabel.Location = new System.Drawing.Point(272, 166);
             this.RootTextBoxLabel.Name = "RootTextBoxLabel";
-            this.RootTextBoxLabel.Size = new System.Drawing.Size(36, 16);
+            this.RootTextBoxLabel.Size = new System.Drawing.Size(44, 20);
             this.RootTextBoxLabel.TabIndex = 16;
             this.RootTextBoxLabel.Text = "Root";
             // 
@@ -223,18 +232,21 @@
             this.AdvancedGroupBox.Controls.Add(this.RecursiveSearchBox);
             this.AdvancedGroupBox.Controls.Add(this.IgnoreCaseCheckBox);
             this.AdvancedGroupBox.Controls.Add(this.MatchExactlyBox);
-            this.AdvancedGroupBox.Location = new System.Drawing.Point(24, 180);
+            this.AdvancedGroupBox.Location = new System.Drawing.Point(27, 225);
+            this.AdvancedGroupBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.AdvancedGroupBox.Name = "AdvancedGroupBox";
-            this.AdvancedGroupBox.Size = new System.Drawing.Size(337, 163);
+            this.AdvancedGroupBox.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.AdvancedGroupBox.Size = new System.Drawing.Size(410, 204);
             this.AdvancedGroupBox.TabIndex = 4;
             this.AdvancedGroupBox.TabStop = false;
             // 
             // IgnoreCaseCheckBox
             // 
             this.IgnoreCaseCheckBox.AutoSize = true;
-            this.IgnoreCaseCheckBox.Location = new System.Drawing.Point(201, 99);
+            this.IgnoreCaseCheckBox.Location = new System.Drawing.Point(245, 124);
+            this.IgnoreCaseCheckBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.IgnoreCaseCheckBox.Name = "IgnoreCaseCheckBox";
-            this.IgnoreCaseCheckBox.Size = new System.Drawing.Size(107, 20);
+            this.IgnoreCaseCheckBox.Size = new System.Drawing.Size(128, 24);
             this.IgnoreCaseCheckBox.TabIndex = 9;
             this.IgnoreCaseCheckBox.Text = "Ignore &case?";
             this.IgnoreCaseCheckBox.UseVisualStyleBackColor = true;
@@ -244,9 +256,10 @@
             // 
             this.MatchExactlyBox.AutoSize = true;
             this.MatchExactlyBox.Enabled = false;
-            this.MatchExactlyBox.Location = new System.Drawing.Point(96, 130);
+            this.MatchExactlyBox.Location = new System.Drawing.Point(108, 162);
+            this.MatchExactlyBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.MatchExactlyBox.Name = "MatchExactlyBox";
-            this.MatchExactlyBox.Size = new System.Drawing.Size(117, 20);
+            this.MatchExactlyBox.Size = new System.Drawing.Size(140, 24);
             this.MatchExactlyBox.TabIndex = 10;
             this.MatchExactlyBox.Text = "Match &exactly?";
             this.MatchExactlyBox.UseVisualStyleBackColor = true;
@@ -255,9 +268,10 @@
             // 
             // SwapFindReplaceButton
             // 
-            this.SwapFindReplaceButton.Location = new System.Drawing.Point(303, 60);
+            this.SwapFindReplaceButton.Location = new System.Drawing.Point(341, 75);
+            this.SwapFindReplaceButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.SwapFindReplaceButton.Name = "SwapFindReplaceButton";
-            this.SwapFindReplaceButton.Size = new System.Drawing.Size(49, 28);
+            this.SwapFindReplaceButton.Size = new System.Drawing.Size(55, 35);
             this.SwapFindReplaceButton.TabIndex = 1;
             this.SwapFindReplaceButton.Text = "Swap";
             this.SwapFindReplaceButton.UseVisualStyleBackColor = true;
@@ -267,9 +281,10 @@
             // ShowAdvancedOptionsCheckBox
             // 
             this.ShowAdvancedOptionsCheckBox.AutoSize = true;
-            this.ShowAdvancedOptionsCheckBox.Location = new System.Drawing.Point(32, 170);
+            this.ShowAdvancedOptionsCheckBox.Location = new System.Drawing.Point(36, 212);
+            this.ShowAdvancedOptionsCheckBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.ShowAdvancedOptionsCheckBox.Name = "ShowAdvancedOptionsCheckBox";
-            this.ShowAdvancedOptionsCheckBox.Size = new System.Drawing.Size(173, 20);
+            this.ShowAdvancedOptionsCheckBox.Size = new System.Drawing.Size(204, 24);
             this.ShowAdvancedOptionsCheckBox.TabIndex = 4;
             this.ShowAdvancedOptionsCheckBox.Text = "Show advanced options";
             this.ShowAdvancedOptionsCheckBox.UseVisualStyleBackColor = true;
@@ -278,9 +293,9 @@
             // 
             // FindReplaceForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(373, 394);
+            this.ClientSize = new System.Drawing.Size(457, 492);
             this.Controls.Add(this.FindTextBoxLabel);
             this.Controls.Add(this.FindTextBox);
             this.Controls.Add(this.SwapFindReplaceButton);
@@ -294,6 +309,7 @@
             this.Controls.Add(this.ReplaceButton);
             this.Controls.Add(this.FindReplaceFormTitle);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "FindReplaceForm";
             this.Text = "Find/replace in JSON";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FindReplaceForm_KeyDown);

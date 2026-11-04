@@ -1,15 +1,16 @@
 ﻿using JSON_Tools.JSON_Tools;
-using System;
-using System.Linq;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows.Forms;
-using System.IO;
 using Kbg.NppPluginNET.PluginInfrastructure;
-using System.Reflection;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel;
-using System.Text.RegularExpressions;
+using System.Drawing;
 using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Windows.Forms;
 
 namespace JSON_Tools.Utils
 {
@@ -272,19 +273,20 @@ namespace JSON_Tools.Utils
 
         #region Form translation
 
-        /// <summary>
-        /// This assumes that each character in Size 7.8 font is 7 pixels across.<br></br>
-        /// In practice, this generally returns a number that is greater than the width of the text.
-        /// </summary>
-        private static int WidthInCharacters(int numChars, float fontSize)
+        private struct ControlInfo
         {
-            return Convert.ToInt32(Math.Round(numChars * fontSize / 7.8 * 7));
+            public Rectangle Bounds;   // in parent, before translation
+            public Size ClientSize;    // before translation
+            public bool Wraps;         // text originally spanned multiple lines
         }
 
-        /// <summary>
-        /// translate a form and its controls 
-        /// according to the entry corresponding to the form's name in the "forms" field of the translations object.
-        /// </summary>
+        private class ReflowContext
+        {
+            public readonly Dictionary<Control, ControlInfo> Info = new Dictionary<Control, ControlInfo>();
+            public readonly List<(Control ctrl, AnchorStyles anchor)> SavedAnchors = new List<(Control, AnchorStyles)>();
+            public readonly List<Control> Suspended = new List<Control>();
+        }
+
         public static void TranslateForm(Form form)
         {
             if (translations is JObject jobj
@@ -299,7 +301,11 @@ namespace JSON_Tools.Utils
                     && controlTransNode is JObject controlTranslationsObj
                     && controlTranslationsObj.children is Dictionary<string, JNode> controlTranslations)
                 {
-                    TranslateControl(form, controlTranslations);
+                    var ctx = new ReflowContext();
+                    Snapshot(form, ctx);                              // 1. BEFORE any text changes
+                    TranslateControl(form, controlTranslations);      // 2. text only
+                    form.ClientSize = Reflow(form, ctx);              // 3. layout (never smaller than current)
+                    Finish(ctx);
                 }
             }
         }
@@ -338,73 +344,25 @@ namespace JSON_Tools.Utils
                 }
                 else if (ctrlNode is JArray ctrlArr && ctrlArr.children is List<JNode> ctrlList && ctrl is ComboBox comboBox)
                 {
-                    int maxTranslationLen = 0;
                     for (int ii = 0; ii < comboBox.Items.Count && ii < ctrlList.Count; ii++)
                     {
                         JNode translationII = ctrlList[ii];
                         if (translationII.value is string translationVal)
                         {
                             comboBox.Items[ii] = translationVal;
-                            if (translationVal.Length > maxTranslationLen)
-                                maxTranslationLen = translationVal.Length;
                         }
                     }
-                    int newDropDownWidth = WidthInCharacters(maxTranslationLen, ctrl.Font.Size);
-                    if (newDropDownWidth > comboBox.DropDownWidth)
-                        comboBox.DropDownWidth = newDropDownWidth;
+                    ResizeComboBoxToFitLongestOption(comboBox);
                 }
             }
-            int ctrlCount = ctrl.Controls.Count;
-            if (ctrlCount > 0)
-            {
-                // translate each child of this control
-                var childrenByLeft = new List<(Control ctrl, bool textWasMultiline, bool isAnchoredRight)>(ctrlCount);
-                foreach (Control child in ctrl.Controls)
-                {
-                    int childWidthInChars = WidthInCharacters(child.Text.Length, child.Font.Size);
-                    bool textWasMultiline = !child.AutoSize && ((child is Label || child is LinkLabel) && childWidthInChars > child.Width);
-                    TranslateControl(child, controlTranslations);
-                    childrenByLeft.Add((child, textWasMultiline, (child.Anchor & AnchorStyles.Right) == AnchorStyles.Right));
-                }
-                // the child controls may have more text now,
-                //    so we need to resolve any collisions that may have resulted.
-                childrenByLeft.Sort((x, y) => x.ctrl.Left.CompareTo(y.ctrl.Left));
-                for (int ii = 0; ii < ctrlCount; ii++)
-                {
-                    (Control child, bool textWasMultiline, bool isAnchoredRight) = childrenByLeft[ii];
-                    int textLen = child.Text.Length;
-                    int widthIfButtonOrLabel = WidthInCharacters(textLen, child.Font.Size + 1);
-                    if (child is Button && textLen > 2 && textLen < 14)
-                    {
-                        int increase = textLen <= 5 ? 25 : (15 - textLen) * 2 + 7;
-                        widthIfButtonOrLabel += increase;
-                    }
-                    if (!textWasMultiline && (child is Button || child is Label || child is CheckBox) &&
-                        !child.Text.Contains('\n') && widthIfButtonOrLabel > child.Width)
-                    {
-                        child.Width = widthIfButtonOrLabel;
-                        if (isAnchoredRight)
-                            child.Left -= 5; // to account for weirdness when you resize a right-anchored thing
-                        // if there are overlapping controls to the right, move those far enough right that they don't overlap.
-                        for (int jj = ii + 1; jj < ctrlCount; jj++)
-                        {
-                            Control otherChild = childrenByLeft[jj].ctrl;
-                            if (otherChild.Left > child.Left && Overlap(child, otherChild))
-                            {
-                                if (otherChild.Left > child.Left)
-                                    otherChild.Left = child.Right + 2;
-                            }
-                        }
-                    }
-                    child.Refresh();
-                }
-                ExpandToFitAllControls(ctrl, true, false);
-            }
+            foreach (Control child in ctrl.Controls)
+                TranslateControl(child, controlTranslations);
         }
 
         /// <summary>
         /// Check if any child controls inside ctrl extend further right than the right edge of ctrl, or further down than the bottom of ctrl.<br></br>
         /// This method is <i>not recursive</i>; if you want to check sub-controls inside this control, you will need to 
+        /// call it on those controls first.<br></br>
         /// If ctrl is already large enough, return the current height and width of the control.<br></br>
         /// Otherwise:<br></br>
         /// * if performResize, resize ctrl to make it large enough (adjustForBottomAnchored is only relevant here)<br></br>
@@ -417,62 +375,210 @@ namespace JSON_Tools.Utils
             var bottomAnchoredControls = new List<Control>();
             foreach (Control child in ctrl.Controls)
             {
-                if (adjustForBottomAnchored && child.Anchor.HasFlag(AnchorStyles.Bottom))
+                if (adjustForBottomAnchored && (child.Anchor & AnchorStyles.Bottom) == AnchorStyles.Bottom)
                 {
-                    minTopOfBottomAnchored = child.Top < minTopOfBottomAnchored ? child.Top : minTopOfBottomAnchored;
+                    minTopOfBottomAnchored = Math.Min(minTopOfBottomAnchored, child.Top);
                     bottomAnchoredControls.Add(child);
                 }
                 else
                 {
-                    maxRight = child.Right > maxRight ? child.Right : maxRight;
-                    maxBottom = child.Bottom > maxBottom ? child.Bottom : maxBottom;
+                    maxRight = Math.Max(maxRight, child.Right);
+                    maxBottom = Math.Max(maxBottom, child.Bottom);
                 }
             }
-            int oldWidth = ctrl.Width, oldHeight = ctrl.Height;
+
+            // Child coordinates are relative to the parent's CLIENT area, so compare against ClientSize,
+            // not Width/Height (which include borders and the title bar for a Form).
+            Size oldClient = ctrl.ClientSize;
             int padding = ctrl is Form ? 25 : 5;
-            int newWidth = maxRight + padding, newHeight = maxBottom + padding;
-            newWidth = maxRight > oldWidth ? newWidth : oldWidth;
-            newHeight = maxBottom > oldHeight ? newHeight : oldHeight;
+
+            // Bottom-anchored controls are treated as extra "padding" at the bottom of the control,
+            // because WinForms keeps a bottom-anchored control at a fixed distance from the bottom edge.
             int extraHeightForBottomAnchored = 0;
-            if (adjustForBottomAnchored && minTopOfBottomAnchored < int.MaxValue)
+            if (bottomAnchoredControls.Count > 0)
+                extraHeightForBottomAnchored = Math.Max(0, oldClient.Height - minTopOfBottomAnchored);
+
+            bool needsWidth = maxRight > oldClient.Width;
+            bool needsHeight = maxBottom + extraHeightForBottomAnchored > oldClient.Height;
+
+            int newClientWidth = needsWidth ? maxRight + padding : oldClient.Width;
+            int newClientHeight = needsHeight ? maxBottom + padding + extraHeightForBottomAnchored : oldClient.Height;
+
+            if (!needsWidth && !needsHeight)
+                return (ctrl.Width, ctrl.Height);
+
+            if (performResize)
             {
-                // bottom-anchored controls screw up all these calculations,
-                // because WinForms will always ensure that a bottom-anchored control
-                // has the same distance from the bottom that it did when the form was created.
-                // Thus, bottom-anchored controls are treated as extra "padding" at the bottom of the form.
-                extraHeightForBottomAnchored = oldHeight - minTopOfBottomAnchored;
-                maxBottom += extraHeightForBottomAnchored;
-            }
-            if (performResize && (maxRight > oldWidth || maxBottom > oldHeight))
-            {
-                newHeight += extraHeightForBottomAnchored;
-                // Temporarily turn off the normal layout logic,
-                //     because this would cause controls to move right when the form is resized
-                //     (yes, even if they're not anchored right. No, that doesn't make sense)
+                int heightDelta = newClientHeight - oldClient.Height;
+                // Temporarily turn off the normal layout logic, because anchoring would otherwise
+                // move controls when the parent is resized.
                 ctrl.SuspendLayout();
-                ctrl.Width = newWidth;
-                ctrl.Height = newHeight;
+                ctrl.ClientSize = new Size(newClientWidth, newClientHeight);
                 foreach (Control child in bottomAnchoredControls)
-                    child.Top += (newHeight - oldHeight);
-                // Resume layout logic, ignoring the pending requests to move controls right due to resizing of form
+                    child.Top += heightDelta;
+                // Resume without performing the pending layout (which would shift anchored controls a second time).
                 ctrl.ResumeLayout(false);
+                return (ctrl.Width, ctrl.Height);
             }
-            return (newWidth, newHeight);
+
+            // Not resizing: report the outer size the control would have.
+            return (ctrl.Width + (newClientWidth - oldClient.Width),
+                    ctrl.Height + (newClientHeight - oldClient.Height));
         }
 
-        private static bool VerticalOverlap(Control ctrl1, Control ctrl2)
+        public static void ResizeComboBoxToFitLongestOption(ComboBox comboBox)
         {
-            return !(ctrl1.Bottom < ctrl2.Top || ctrl2.Bottom < ctrl1.Top);
+            int maxTranslationLen = 0;
+            for (int ii = 0; ii < comboBox.Items.Count; ii++)
+            {
+                if (comboBox.Items[ii] is string s)
+                {
+                    int translationLen = TextRenderer.MeasureText(s, comboBox.Font).Width;
+                    if (translationLen > maxTranslationLen)
+                        maxTranslationLen = translationLen;
+                }
+            }
+            if (maxTranslationLen > comboBox.DropDownWidth)
+                comboBox.DropDownWidth = maxTranslationLen;
         }
 
-        private static bool HorizontalOverlap(Control ctrl1, Control ctrl2)
+        private static bool IsMeasurable(Control c)
+            => (c is ButtonBase || c is Label) && !c.AutoSize && c.Controls.Count == 0;
+
+        private static void Snapshot(Control ctrl, ReflowContext ctx)
         {
-            return !(ctrl1.Right < ctrl2.Left || ctrl2.Right < ctrl1.Left);
+            // heuristic: a hand-sized control at least ~2 lines tall (or with explicit \n) wrapped in English
+            // also, we won't wrap buttons because sometimes they are tall by default
+            bool wraps = !(ctrl is Button) && IsMeasurable(ctrl) && (ctrl.Text.Contains('\n') || ctrl.Height >= 1.8 * ctrl.Font.Height);
+            ctx.Info[ctrl] = new ControlInfo { Bounds = ctrl.Bounds, ClientSize = ctrl.ClientSize, Wraps = wraps };
+            foreach (Control child in ctrl.Controls)
+                Snapshot(child, ctx);
         }
 
-        private static bool Overlap(Control ctrl1, Control ctrl2)
+        /// Lays out ctrl's children and returns the client size ctrl needs (never smaller than its current one).
+        /// The caller is responsible for actually resizing ctrl.
+        private static Size Reflow(Control container, ReflowContext ctx)
         {
-            return HorizontalOverlap(ctrl1, ctrl2) && VerticalOverlap(ctrl1, ctrl2);
+            container.SuspendLayout();
+            ctx.Suspended.Add(container);
+
+            if (container is TabControl tabs)
+            {
+                int extraW = 0, extraH = 0;
+                foreach (TabPage page in tabs.TabPages)
+                {
+                    Size req = Reflow(page, ctx);
+                    extraW = Math.Max(extraW, req.Width - page.ClientSize.Width);
+                    extraH = Math.Max(extraH, req.Height - page.ClientSize.Height);
+                }
+                return new Size(tabs.ClientSize.Width + extraW, tabs.ClientSize.Height + extraH);
+            }
+
+            var kids = container.Controls.Cast<Control>().ToList();
+            if (kids.Count == 0)
+                return container.ClientSize;
+
+            bool freeLayout = !(container is TableLayoutPanel || container is FlowLayoutPanel)
+                              && !(container is ScrollableControl sc && sc.AutoScroll);
+
+            // 1. Desired size of each child (children reflow first, so containers know their required size)
+            var rects = new Dictionary<Control, Rectangle>();
+            foreach (Control kid in kids)
+            {
+                Size req = Reflow(kid, ctx);
+                ControlInfo o = ctx.Info[kid];
+                Size size = kid.Size;
+                if (kid.Dock == DockStyle.None)
+                {
+                    size.Width += Math.Max(0, req.Width - kid.ClientSize.Width);
+                    size.Height += Math.Max(0, req.Height - kid.ClientSize.Height);
+                    if (IsMeasurable(kid))
+                    {
+                        if (o.Wraps) // keep the width, grow taller
+                            size.Height = Math.Max(size.Height, kid.GetPreferredSize(new Size(size.Width, 0)).Height);
+                        else         // single line: grow wider
+                        {
+                            int preferredWidth = kid.GetPreferredSize(Size.Empty).Width;
+                            if (kid is ButtonBase && kid.Font.Bold)
+                                // buttons with Bold text look better with more buffer
+                                preferredWidth += kid.Font.Height;
+                            size.Width = Math.Max(size.Width, preferredWidth);
+                        }
+                    }
+                }
+                rects[kid] = new Rectangle(o.Bounds.Location, size);
+            }
+            if (!freeLayout)
+                return container.ClientSize; // let TableLayoutPanel / FlowLayoutPanel / scrolling panels do their own thing
+
+            var movable = kids.Where(k => k.Dock == DockStyle.None).ToList();
+            if (movable.Count == 0)
+                return container.ClientSize;
+
+            // 2. Resolve collisions, preserving the original gaps
+            Push(movable, ctx, rects, horizontal: true);
+            Push(movable, ctx, rects, horizontal: false);
+
+            // 3. Apply (anchors are restored later, in Finish, after all containers have been resized)
+            foreach (Control kid in movable)
+            {
+                if (kid.Anchor != (AnchorStyles.Top | AnchorStyles.Left))
+                {
+                    ctx.SavedAnchors.Add((kid, kid.Anchor));
+                    kid.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                }
+                kid.Bounds = rects[kid];
+            }
+
+            // 4. Required size = new extent + the margins you originally hand-tuned
+            ControlInfo oc = ctx.Info[container];
+            int rightMargin = Math.Max(0, oc.ClientSize.Width - movable.Max(k => ctx.Info[k].Bounds.Right));
+            int bottomMargin = Math.Max(0, oc.ClientSize.Height - movable.Max(k => ctx.Info[k].Bounds.Bottom));
+            return new Size(
+                Math.Max(container.ClientSize.Width, movable.Max(k => rects[k].Right) + rightMargin),
+                Math.Max(container.ClientSize.Height, movable.Max(k => rects[k].Bottom) + bottomMargin));
+        }
+
+        /// If A was entirely before B along this axis in the ORIGINAL layout (and they share a row/column),
+        /// then B must start at least (A's new end + the original gap). Processing in original order
+        /// means pushes cascade automatically.
+        private static void Push(List<Control> kids, ReflowContext ctx, Dictionary<Control, Rectangle> rects, bool horizontal)
+        {
+            int Start(Rectangle r) => horizontal ? r.Left : r.Top;
+            int End(Rectangle r) => horizontal ? r.Right : r.Bottom;
+            int CrossStart(Rectangle r) => horizontal ? r.Top : r.Left;
+            int CrossEnd(Rectangle r) => horizontal ? r.Bottom : r.Right;
+
+            var order = kids.OrderBy(k => Start(ctx.Info[k].Bounds)).ToList();
+            for (int j = 0; j < order.Count; j++)
+            {
+                Control cj = order[j];
+                Rectangle oj = ctx.Info[cj].Bounds;
+                int pos = Start(oj);
+                for (int i = 0; i < j; i++)
+                {
+                    Control ci = order[i];
+                    Rectangle oi = ctx.Info[ci].Bounds;
+                    // "same row" is judged on original positions for the horizontal pass,
+                    // and on the already-updated horizontal positions for the vertical pass
+                    Rectangle crossI = horizontal ? oi : rects[ci];
+                    Rectangle crossJ = horizontal ? oj : rects[cj];
+                    bool sharesLane = CrossStart(crossI) < CrossEnd(crossJ) && CrossStart(crossJ) < CrossEnd(crossI);
+                    if (sharesLane && End(oi) <= Start(oj))
+                        pos = Math.Max(pos, End(rects[ci]) + (Start(oj) - End(oi)));
+                }
+                Rectangle r = rects[cj];
+                if (horizontal) r.X = pos; else r.Y = pos;
+                rects[cj] = r;
+            }
+        }
+
+        private static void Finish(ReflowContext ctx)
+        {
+            foreach (var (c, a) in ctx.SavedAnchors)
+                c.Anchor = a;
+            foreach (Control c in ctx.Suspended)
+                c.ResumeLayout(false);
         }
         #endregion
     }

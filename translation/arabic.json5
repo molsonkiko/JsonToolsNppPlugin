@@ -75,6 +75,7 @@
                 "SendRequestsButton": "إرسال طلبات API",
                 "GetJsonFromFilesTitle": "الحصول على JSON من الملفات المحلية",
                 "RecursiveSearchCheckBox": "البحث في الدلائل الفرعية؟",
+                "SearchPatternsBoxLabel": "أدخل أنماط البحث\r\n(نمط واحد في كل سطر)",
                 "ChooseDirectoriesButton": "اختيار الدلائل...",
                 // هذا ComboBox آخر. قد يكون هناك أكثر من عنصر واحد في هذه القائمة،
                 //    ولكن يمكن ترجمة العنصر الأول فقط في هذه الحالة.

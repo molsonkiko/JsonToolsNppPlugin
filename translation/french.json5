@@ -60,6 +60,7 @@
                 "SendRequestsButton": "Envoyer les requêtes API",
                 "GetJsonFromFilesTitle": "Obtenir du JSON depuis des fichiers locaux",
                 "RecursiveSearchCheckBox": "Rechercher dans les sous-dossiers ?",
+                "SearchPatternsBoxLabel": "Saisissez les modèles de recherche\r\n(un modèle par ligne)",
                 "ChooseDirectoriesButton": "Choisir les dossiers...",
                 "DirectoriesVisitedBox": [
                     "Dossiers visités précédemment..."

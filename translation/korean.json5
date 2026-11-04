@@ -60,6 +60,7 @@
             "SendRequestsButton": "API 요청 보내기",
             "GetJsonFromFilesTitle": "로컬 파일에서 JSON 가져오기",
             "RecursiveSearchCheckBox": "하위 디렉토리 검색?",
+            "SearchPatternsBoxLabel": "검색 패턴을 입력하세요\r\n(한 줄에 패턴 하나씩)",
             "ChooseDirectoriesButton": "디렉토리 선택...",
             "DirectoriesVisitedBox": [
                 "이전에 방문한 디렉토리..."

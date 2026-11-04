@@ -53,6 +53,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Hard-to-reproduce issue where GrepperForm occasionally just completely loses its JSON. Appears to be triggered *sometimes* when clicking the "Submit query" button in the GrepperForm's tree view or when clicking the "View results in buffer" button
 - Hard-to-reproduce issue where sometimes clicking on the root treenode in the tree viewer just makes the node disappear rather than expanding it
 
+## [8.6.1] - (UNRELEASED) YYYY-MM-DD
+
+### Fixed
+
+1. Greatly improved the algorithm for laying out forms after translation. Now all the text in every control of every form should be fully visible, no matter what language it's translated into.
+
 ## [8.6.0] - 2026-10-26
 
 ### Added

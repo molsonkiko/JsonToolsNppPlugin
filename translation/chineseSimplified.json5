@@ -107,6 +107,7 @@
             "SendRequestsButton": "发送 API 请求",
             "GetJsonFromFilesTitle": "从本地文件获取 JSON",
             "RecursiveSearchCheckBox": "搜索子目录？",
+            "SearchPatternsBoxLabel": "输入搜索模式\r\n(每行一个模式)",
             "ChooseDirectoriesButton": "选择目录...",
             // This is another ComboBox. There may be more than one element in this list,
             //    but only the first element can be translated in this case.

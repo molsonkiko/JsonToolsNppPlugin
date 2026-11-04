@@ -60,6 +60,7 @@
                 "SendRequestsButton": "APIリクエストを送信",
                 "GetJsonFromFilesTitle": "ローカルファイルからJSONを取得",
                 "RecursiveSearchCheckBox": "サブディレクトリを検索？",
+                "SearchPatternsBoxLabel": "検索パターンを入力してください\r\n(1行につき1パターン)",
                 "ChooseDirectoriesButton": "ディレクトリを選択...",
                 "DirectoriesVisitedBox": [
                     "以前にアクセスしたディレクトリ..."

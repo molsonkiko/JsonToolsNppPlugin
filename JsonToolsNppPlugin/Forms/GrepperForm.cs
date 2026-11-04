@@ -36,6 +36,8 @@ namespace JSON_Tools.Forms
         public GrepperForm()
         {
             InitializeComponent();
+            if (Translator.languageName != null && Translator.languageName != Translator.DEFAULT_LANG)
+                TopBottomDivider.Visible = false; // this control gets weird during translation
             NppFormHelper.RegisterFormIfModeless(this, false);
             FormStyle.ApplyStyle(this, Main.settings.use_npp_styling);
             grepper = new JsonGrepper(Main.JsonParserFromSettings(), true, CHECKPOINT_COUNT, CreateProgressReportForm, ReportJsonParsingProgress, AfterProgressReport);
@@ -43,7 +45,6 @@ namespace JSON_Tools.Forms
             filesFound = new HashSet<string>();
             var configSubdir = Path.Combine(Npp.notepad.GetConfigDirectory(), Main.PluginName);
             directoriesVisitedFile = new FileInfo(Path.Combine(configSubdir, $"{Main.PluginName} directories visited.txt"));
-            int maxDirnameChars = DirectoriesVisitedBox.Items[0].ToString().Length;
             if (directoriesVisitedFile.Exists)
             {
                 string[] dirsVisited = new string[] { "" };
@@ -55,12 +56,9 @@ namespace JSON_Tools.Forms
                 {
                     if (Directory.Exists(dirVisited))
                         DirectoriesVisitedBox.Items.Add(dirVisited);
-                    // increase the dropdown width as needed to accomodate the longest dirname
-                    if (dirVisited.Length > maxDirnameChars)
-                        maxDirnameChars = dirVisited.Length;
                 }
             }
-            DirectoriesVisitedBox.DropDownWidth = maxDirnameChars * 7;
+            Translator.ResizeComboBoxToFitLongestOption(DirectoriesVisitedBox);
             urlsQueriedFile = new FileInfo(Path.Combine(configSubdir, $"{Main.PluginName} urls queried.txt"));
             urlsQueried = new List<string>();
             if (urlsQueriedFile.Exists)
@@ -357,8 +355,9 @@ namespace JSON_Tools.Forms
             if (DirectoriesVisitedBox.Items.Count > 11)
                 DirectoriesVisitedBox.Items.RemoveAt(1);
             // increase the dropdown width as needed to accomodate the longest dirname
-            if (rootDir.Length * 7 > DirectoriesVisitedBox.DropDownWidth)
-                DirectoriesVisitedBox.DropDownWidth = rootDir.Length * 7;
+            int rootDirRenderLength = TextRenderer.MeasureText(rootDir, DirectoriesVisitedBox.Font).Width;
+            if (rootDirRenderLength > DirectoriesVisitedBox.DropDownWidth)
+                DirectoriesVisitedBox.DropDownWidth = rootDirRenderLength;
         }
 
         private void ViewErrorsButton_Click(object sender, EventArgs e)

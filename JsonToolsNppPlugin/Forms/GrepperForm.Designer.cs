@@ -58,9 +58,9 @@
             // 
             this.GrepperFormTitle.AutoSize = true;
             this.GrepperFormTitle.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GrepperFormTitle.Location = new System.Drawing.Point(339, 9);
+            this.GrepperFormTitle.Location = new System.Drawing.Point(381, 11);
             this.GrepperFormTitle.Name = "GrepperFormTitle";
-            this.GrepperFormTitle.Size = new System.Drawing.Size(281, 31);
+            this.GrepperFormTitle.Size = new System.Drawing.Size(346, 38);
             this.GrepperFormTitle.TabIndex = 0;
             this.GrepperFormTitle.Text = "JSON from files and APIs";
             // 
@@ -69,10 +69,11 @@
             this.UrlsBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.UrlsBox.Location = new System.Drawing.Point(26, 133);
+            this.UrlsBox.Location = new System.Drawing.Point(29, 166);
+            this.UrlsBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.UrlsBox.Multiline = true;
             this.UrlsBox.Name = "UrlsBox";
-            this.UrlsBox.Size = new System.Drawing.Size(304, 293);
+            this.UrlsBox.Size = new System.Drawing.Size(342, 365);
             this.UrlsBox.TabIndex = 3;
             this.UrlsBox.WordWrap = false;
             this.UrlsBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_KeyPress);
@@ -82,17 +83,17 @@
             // 
             this.GetJsonFromApisTitle.AutoSize = true;
             this.GetJsonFromApisTitle.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GetJsonFromApisTitle.Location = new System.Drawing.Point(91, 51);
+            this.GetJsonFromApisTitle.Location = new System.Drawing.Point(102, 64);
             this.GetJsonFromApisTitle.Name = "GetJsonFromApisTitle";
-            this.GetJsonFromApisTitle.Size = new System.Drawing.Size(182, 25);
+            this.GetJsonFromApisTitle.Size = new System.Drawing.Size(220, 30);
             this.GetJsonFromApisTitle.TabIndex = 1;
             this.GetJsonFromApisTitle.Text = "Get JSON from APIs";
             // 
             // UrlsBoxLabel
             // 
-            this.UrlsBoxLabel.Location = new System.Drawing.Point(27, 83);
+            this.UrlsBoxLabel.Location = new System.Drawing.Point(30, 104);
             this.UrlsBoxLabel.Name = "UrlsBoxLabel";
-            this.UrlsBoxLabel.Size = new System.Drawing.Size(303, 35);
+            this.UrlsBoxLabel.Size = new System.Drawing.Size(341, 44);
             this.UrlsBoxLabel.TabIndex = 2;
             this.UrlsBoxLabel.Text = "Enter URLs of APIs you want to request JSON from (one per line or as JSON array)";
             // 
@@ -100,9 +101,10 @@
             // 
             this.SendRequestsButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.SendRequestsButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SendRequestsButton.Location = new System.Drawing.Point(111, 441);
+            this.SendRequestsButton.Location = new System.Drawing.Point(112, 551);
+            this.SendRequestsButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.SendRequestsButton.Name = "SendRequestsButton";
-            this.SendRequestsButton.Size = new System.Drawing.Size(143, 33);
+            this.SendRequestsButton.Size = new System.Drawing.Size(183, 41);
             this.SendRequestsButton.TabIndex = 4;
             this.SendRequestsButton.Text = "Send &API requests";
             this.SendRequestsButton.UseVisualStyleBackColor = true;
@@ -114,9 +116,9 @@
             this.GetJsonFromFilesTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.GetJsonFromFilesTitle.AutoSize = true;
             this.GetJsonFromFilesTitle.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GetJsonFromFilesTitle.Location = new System.Drawing.Point(377, 59);
+            this.GetJsonFromFilesTitle.Location = new System.Drawing.Point(424, 74);
             this.GetJsonFromFilesTitle.Name = "GetJsonFromFilesTitle";
-            this.GetJsonFromFilesTitle.Size = new System.Drawing.Size(224, 25);
+            this.GetJsonFromFilesTitle.Size = new System.Drawing.Size(270, 30);
             this.GetJsonFromFilesTitle.TabIndex = 5;
             this.GetJsonFromFilesTitle.Text = "Get JSON from local files";
             // 
@@ -124,9 +126,10 @@
             // 
             this.RecursiveSearchCheckBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.RecursiveSearchCheckBox.AutoSize = true;
-            this.RecursiveSearchCheckBox.Location = new System.Drawing.Point(368, 95);
+            this.RecursiveSearchCheckBox.Location = new System.Drawing.Point(402, 119);
+            this.RecursiveSearchCheckBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.RecursiveSearchCheckBox.Name = "RecursiveSearchCheckBox";
-            this.RecursiveSearchCheckBox.Size = new System.Drawing.Size(180, 20);
+            this.RecursiveSearchCheckBox.Size = new System.Drawing.Size(214, 24);
             this.RecursiveSearchCheckBox.TabIndex = 6;
             this.RecursiveSearchCheckBox.Text = "&Search in subdirectories?";
             this.RecursiveSearchCheckBox.UseVisualStyleBackColor = true;
@@ -135,10 +138,11 @@
             // SearchPatternsBox
             // 
             this.SearchPatternsBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.SearchPatternsBox.Location = new System.Drawing.Point(363, 128);
+            this.SearchPatternsBox.Location = new System.Drawing.Point(408, 160);
+            this.SearchPatternsBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.SearchPatternsBox.Multiline = true;
             this.SearchPatternsBox.Name = "SearchPatternsBox";
-            this.SearchPatternsBox.Size = new System.Drawing.Size(87, 56);
+            this.SearchPatternsBox.Size = new System.Drawing.Size(97, 69);
             this.SearchPatternsBox.TabIndex = 7;
             this.SearchPatternsBox.Text = "*.json";
             this.SearchPatternsBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_KeyPress);
@@ -147,9 +151,9 @@
             // SearchPatternsBoxLabel
             // 
             this.SearchPatternsBoxLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.SearchPatternsBoxLabel.Location = new System.Drawing.Point(456, 128);
+            this.SearchPatternsBoxLabel.Location = new System.Drawing.Point(513, 160);
             this.SearchPatternsBoxLabel.Name = "SearchPatternsBoxLabel";
-            this.SearchPatternsBoxLabel.Size = new System.Drawing.Size(158, 56);
+            this.SearchPatternsBoxLabel.Size = new System.Drawing.Size(178, 70);
             this.SearchPatternsBoxLabel.TabIndex = 20;
             this.SearchPatternsBoxLabel.Text = "Enter search pattern(s)\r\n(one per line)";
             // 
@@ -157,9 +161,10 @@
             // 
             this.ChooseDirectoriesButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.ChooseDirectoriesButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ChooseDirectoriesButton.Location = new System.Drawing.Point(406, 198);
+            this.ChooseDirectoriesButton.Location = new System.Drawing.Point(457, 248);
+            this.ChooseDirectoriesButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.ChooseDirectoriesButton.Name = "ChooseDirectoriesButton";
-            this.ChooseDirectoriesButton.Size = new System.Drawing.Size(156, 32);
+            this.ChooseDirectoriesButton.Size = new System.Drawing.Size(176, 40);
             this.ChooseDirectoriesButton.TabIndex = 9;
             this.ChooseDirectoriesButton.Text = "&Choose directory...";
             this.ChooseDirectoriesButton.UseVisualStyleBackColor = true;
@@ -171,9 +176,9 @@
             this.ChooseFilesTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.ChooseFilesTitle.AutoSize = true;
             this.ChooseFilesTitle.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ChooseFilesTitle.Location = new System.Drawing.Point(704, 51);
+            this.ChooseFilesTitle.Location = new System.Drawing.Point(792, 64);
             this.ChooseFilesTitle.Name = "ChooseFilesTitle";
-            this.ChooseFilesTitle.Size = new System.Drawing.Size(198, 25);
+            this.ChooseFilesTitle.Size = new System.Drawing.Size(238, 30);
             this.ChooseFilesTitle.TabIndex = 21;
             this.ChooseFilesTitle.Text = "Choose files and URLs";
             // 
@@ -182,11 +187,12 @@
             this.FilesFoundBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.FilesFoundBox.FormattingEnabled = true;
             this.FilesFoundBox.HorizontalScrollbar = true;
-            this.FilesFoundBox.ItemHeight = 16;
-            this.FilesFoundBox.Location = new System.Drawing.Point(649, 86);
+            this.FilesFoundBox.ItemHeight = 20;
+            this.FilesFoundBox.Location = new System.Drawing.Point(730, 108);
+            this.FilesFoundBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.FilesFoundBox.Name = "FilesFoundBox";
             this.FilesFoundBox.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
-            this.FilesFoundBox.Size = new System.Drawing.Size(313, 340);
+            this.FilesFoundBox.Size = new System.Drawing.Size(352, 424);
             this.FilesFoundBox.TabIndex = 12;
             this.FilesFoundBox.KeyUp += new System.Windows.Forms.KeyEventHandler(this.GrepperForm_KeyUp);
             // 
@@ -194,9 +200,10 @@
             // 
             this.RemoveSelectedFilesButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.RemoveSelectedFilesButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.RemoveSelectedFilesButton.Location = new System.Drawing.Point(709, 441);
+            this.RemoveSelectedFilesButton.Location = new System.Drawing.Point(798, 551);
+            this.RemoveSelectedFilesButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.RemoveSelectedFilesButton.Name = "RemoveSelectedFilesButton";
-            this.RemoveSelectedFilesButton.Size = new System.Drawing.Size(181, 33);
+            this.RemoveSelectedFilesButton.Size = new System.Drawing.Size(204, 41);
             this.RemoveSelectedFilesButton.TabIndex = 13;
             this.RemoveSelectedFilesButton.Text = "&Remove selected files";
             this.RemoveSelectedFilesButton.UseVisualStyleBackColor = true;
@@ -207,9 +214,10 @@
             // 
             this.ViewResultsButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.ViewResultsButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ViewResultsButton.Location = new System.Drawing.Point(363, 441);
+            this.ViewResultsButton.Location = new System.Drawing.Point(408, 551);
+            this.ViewResultsButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.ViewResultsButton.Name = "ViewResultsButton";
-            this.ViewResultsButton.Size = new System.Drawing.Size(238, 33);
+            this.ViewResultsButton.Size = new System.Drawing.Size(268, 41);
             this.ViewResultsButton.TabIndex = 16;
             this.ViewResultsButton.Text = "View results in &buffer";
             this.ViewResultsButton.UseVisualStyleBackColor = true;
@@ -220,36 +228,37 @@
             // 
             this.LeftCenterDivider.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.LeftCenterDivider.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.LeftCenterDivider.Location = new System.Drawing.Point(345, 51);
+            this.LeftCenterDivider.Location = new System.Drawing.Point(388, 64);
             this.LeftCenterDivider.Name = "LeftCenterDivider";
-            this.LeftCenterDivider.Size = new System.Drawing.Size(3, 375);
+            this.LeftCenterDivider.Size = new System.Drawing.Size(3, 469);
             this.LeftCenterDivider.TabIndex = 16;
             // 
             // CenterRightDivider
             // 
             this.CenterRightDivider.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.CenterRightDivider.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.CenterRightDivider.Location = new System.Drawing.Point(631, 51);
+            this.CenterRightDivider.Location = new System.Drawing.Point(710, 64);
             this.CenterRightDivider.Name = "CenterRightDivider";
-            this.CenterRightDivider.Size = new System.Drawing.Size(3, 375);
+            this.CenterRightDivider.Size = new System.Drawing.Size(3, 469);
             this.CenterRightDivider.TabIndex = 18;
             // 
             // TopBottomDivider
             // 
             this.TopBottomDivider.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.TopBottomDivider.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.TopBottomDivider.Location = new System.Drawing.Point(345, 325);
+            this.TopBottomDivider.Location = new System.Drawing.Point(388, 406);
             this.TopBottomDivider.Name = "TopBottomDivider";
-            this.TopBottomDivider.Size = new System.Drawing.Size(287, 3);
+            this.TopBottomDivider.Size = new System.Drawing.Size(323, 4);
             this.TopBottomDivider.TabIndex = 17;
             // 
             // ViewErrorsButton
             // 
             this.ViewErrorsButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.ViewErrorsButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ViewErrorsButton.Location = new System.Drawing.Point(363, 393);
+            this.ViewErrorsButton.Location = new System.Drawing.Point(408, 491);
+            this.ViewErrorsButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.ViewErrorsButton.Name = "ViewErrorsButton";
-            this.ViewErrorsButton.Size = new System.Drawing.Size(238, 33);
+            this.ViewErrorsButton.Size = new System.Drawing.Size(268, 41);
             this.ViewErrorsButton.TabIndex = 15;
             this.ViewErrorsButton.Text = "View &errors";
             this.ViewErrorsButton.UseVisualStyleBackColor = true;
@@ -260,9 +269,10 @@
             // 
             this.DocsButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.DocsButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.DocsButton.Location = new System.Drawing.Point(363, 340);
+            this.DocsButton.Location = new System.Drawing.Point(408, 425);
+            this.DocsButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.DocsButton.Name = "DocsButton";
-            this.DocsButton.Size = new System.Drawing.Size(238, 33);
+            this.DocsButton.Size = new System.Drawing.Size(268, 41);
             this.DocsButton.TabIndex = 14;
             this.DocsButton.Text = "&Documentation";
             this.DocsButton.UseVisualStyleBackColor = true;
@@ -280,9 +290,10 @@
             this.DirectoriesVisitedBox.FormattingEnabled = true;
             this.DirectoriesVisitedBox.Items.AddRange(new object[] {
             "Previously visited directories..."});
-            this.DirectoriesVisitedBox.Location = new System.Drawing.Point(363, 245);
+            this.DirectoriesVisitedBox.Location = new System.Drawing.Point(408, 306);
+            this.DirectoriesVisitedBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.DirectoriesVisitedBox.Name = "DirectoriesVisitedBox";
-            this.DirectoriesVisitedBox.Size = new System.Drawing.Size(251, 24);
+            this.DirectoriesVisitedBox.Size = new System.Drawing.Size(282, 28);
             this.DirectoriesVisitedBox.TabIndex = 10;
             this.DirectoriesVisitedBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_KeyPress);
             this.DirectoriesVisitedBox.KeyUp += new System.Windows.Forms.KeyEventHandler(this.GrepperForm_KeyUp);
@@ -291,9 +302,10 @@
             // 
             this.SearchDirectoriesButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.SearchDirectoriesButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SearchDirectoriesButton.Location = new System.Drawing.Point(406, 281);
+            this.SearchDirectoriesButton.Location = new System.Drawing.Point(457, 351);
+            this.SearchDirectoriesButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.SearchDirectoriesButton.Name = "SearchDirectoriesButton";
-            this.SearchDirectoriesButton.Size = new System.Drawing.Size(156, 32);
+            this.SearchDirectoriesButton.Size = new System.Drawing.Size(176, 40);
             this.SearchDirectoriesButton.TabIndex = 11;
             this.SearchDirectoriesButton.Text = "Search directories";
             this.SearchDirectoriesButton.UseVisualStyleBackColor = true;
@@ -301,9 +313,9 @@
             // 
             // GrepperForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(987, 486);
+            this.ClientSize = new System.Drawing.Size(1110, 608);
             this.Controls.Add(this.UrlsBoxLabel);
             this.Controls.Add(this.UrlsBox);
             this.Controls.Add(this.SendRequestsButton);
@@ -326,6 +338,7 @@
             this.Controls.Add(this.GetJsonFromApisTitle);
             this.Controls.Add(this.GrepperFormTitle);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "GrepperForm";
             this.Text = "JSON from files and APIs";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.GrepperForm_FormClosing);

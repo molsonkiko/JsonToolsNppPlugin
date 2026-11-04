@@ -60,6 +60,7 @@
             "SendRequestsButton": "API-Anfragen senden",
             "GetJsonFromFilesTitle": "JSON aus lokalen Dateien abrufen",
             "RecursiveSearchCheckBox": "Unterverzeichnisse durchsuchen?",
+            "SearchPatternsBoxLabel": "Suchmuster eingeben\r\n(ein Muster pro Zeile)",
             "ChooseDirectoriesButton": "Verzeichnisse auswählen...",
             "DirectoriesVisitedBox": [
                 "Zuvor besuchte Verzeichnisse..."
