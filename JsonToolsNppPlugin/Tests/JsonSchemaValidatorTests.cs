@@ -583,6 +583,203 @@ namespace JSON_Tools.Tests
                     false
                 ),
                 /*********************
+                 * "additionalProperties" keyword
+                *********************/
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": false" +
+                    "}", // additionalProperties is false, and there's an additional property
+                         // so should NOT validate
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\"}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": false" +
+                    "}", // additionalProperties is false, and there are no additional properties
+                         // so should validate
+                    true
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": null}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": false" +
+                    "}", // additionalProperties is false, and there are no additional properties
+                         // but the base schema doesn't validate, so should NOT validate
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": true" +
+                    "}", // additionalProperties is true, and there's an additional property
+                         // so should validate
+                    true
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1, \"a2\": \"b\"}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": true" +
+                    "}", // additionalProperties is true, and there are two additional properties
+                         // so should validate
+                    true
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\"}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": {}" +
+                    "}", // additionalProperties is {}, and there are no additional properties
+                         // so should validate
+                    true
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": {\"type\": \"string\"}" +
+                    "}", // additionalProperties must be strings
+                         // and the additional property is an integer, so should NOT validate
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": \"a\", \"a2\": 1}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": {\"type\": \"string\"}" +
+                    "}", // additionalProperties must be strings
+                         // and one of the additional properties is an integer, so should NOT validate
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1, \"a2\": -3.75}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"additionalProperties\": {\"type\": \"number\"}" +
+                    "}", // additionalProperties must be numbers
+                         // and the additional properties are numbers, so should validate
+                    true
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1, \"a2\": -3.75}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"patternProperties\": {\"a\\\\d+\": {\"type\": \"number\"}}," +
+                    "    \"additionalProperties\": {\"type\": \"number\"}" +
+                    "}", // additionalProperties must be numbers
+                         // and all the additional properties match one of the patterns
+                         // in patternProperties, so additionalProperties is ignored
+                    true
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1, \"a2\": \"a\"}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"patternProperties\": {\"a\\\\d+\": {\"type\": \"number\"}}," +
+                    "    \"additionalProperties\": false" +
+                    "}", // additionalProperties must be numbers
+                         // and all the additional properties match one of the patterns
+                         // in patternProperties (but validation fails), so additionalProperties is ignored
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1, \"bbb\": true, \"c\": \"BAD\"}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"patternProperties\": {" +
+                    "        \"a\\\\d+\": {\"type\": \"number\"}," +
+                    "        \"b{1,4}\": {\"type\": \"boolean\"}}," +
+                    "    \"additionalProperties\": {\"type\": \"number\"}" +
+                    "}", // additionalProperties must be numbers
+                         // and there's an additional property that doesn't match patternProperties,
+                         // which is not a number, so should NOT validate
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"p1\": 1, \"p2\": \"a\", \"a1\": 1, \"b\": false, \"c\": 3, \"d\": -0.2}",
+                    "{" +
+                    "    \"type\": \"object\"," +
+                    "    \"required\": [\"p1\", \"p2\"]," +
+                    "    \"properties\": {" +
+                    "        \"p1\": {\"type\": \"integer\"}," +
+                    "        \"p2\": {\"type\": \"string\"}" +
+                    "    }," +
+                    "    \"patternProperties\": {" +
+                    "        \"a\\\\d+\": {\"type\": \"number\"}," +
+                    "        \"b{1,4}\": {\"type\": \"boolean\"}}," +
+                    "    \"additionalProperties\": {\"type\": \"number\", \"maximum\": 3}" +
+                    "}", // additionalProperties must be numbers <= 3
+                         // and all the additional properties that don't match patternProperties
+                         // are numbers <= 3, so should validate
+                    true
+                ),
+                /*********************
                  * "pattern" keyword
                 *********************/
                 new SchemaValidatesJson(
@@ -837,6 +1034,7 @@ namespace JSON_Tools.Tests
             foreach (SchemaValidatesJson test in testcases)
             {
                 JNode json = new JNode(), schema = new JNode();
+                ii++;
                 try
                 {
                     json = jsonParser.Parse(test.json);
@@ -844,6 +1042,7 @@ namespace JSON_Tools.Tests
                 catch (Exception ex)
                 {
                     Npp.AddLine($"Failed to parse testing JSON {test.json}, got error {ex}");
+                    testsFailed++;
                     continue;
                 }
                 try
@@ -853,9 +1052,9 @@ namespace JSON_Tools.Tests
                 catch (Exception ex)
                 {
                     Npp.AddLine($"Failed to parse schema {test.schema}, got error {ex}");
+                    testsFailed++;
                     continue;
                 }
-                ii++;
                 try
                 {
                     bool validates = JsonSchemaValidator.Validates(json, schema, int.MaxValue, true, out List<JsonLint> lints);

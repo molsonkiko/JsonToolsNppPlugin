@@ -92,7 +92,8 @@
         "required": [
             "a"
         ],
-        "type": "object"
+        "type": "object",
+        "additionalProperties": {"type": "string", "maxLength": 2}
     },
     "type": "array"
 }

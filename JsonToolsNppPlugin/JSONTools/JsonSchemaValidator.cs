@@ -121,6 +121,10 @@ namespace JSON_Tools.JSON_Tools
                 num = (double)keywords["num"];
                 msg = JsonLint.TryTranslateWithTwoParams(translated, problemType, "number {0} greater than or equal to exclusive maximum {1}", num, exMax);
                 break;
+            case JsonLintType.SCHEMA_ADDITIONAL_PROPERTIES_NOT_VALIDATED:
+                var key = (string)keywords["key"];
+                msg = JsonLint.TryTranslateWithOneParam(translated, problemType, "Key \"{0}\" didn't match additionalProperties schema", key);
+                break;
             default: throw new ArgumentException($"Unknown validation problem type {problemType}");
             }
             return new JsonLint(JsonLintType.SCHEMA_TYPE_MISMATCH, position, '\x00', msg);
@@ -532,8 +536,7 @@ namespace JSON_Tools.JSON_Tools
                 string[] required = schema.children.TryGetValue("required", out JNode requiredNode)
                     ? ((JArray)requiredNode).children.Select((x) => (string)x.value).ToArray()
                     : new string[0];
-                // return true iff lints.Count <= maxLintCount after validating under patternProperties
-                Func<JObject, List<JsonLint>, bool> patternPropsValidate;
+                RegexAndValidator[] patternPropsValidators = null;
                 if (schema.children.TryGetValue("patternProperties", out JNode patternPropsNode)
                     && patternPropsNode is JObject patternProps)
                 {
@@ -542,7 +545,7 @@ namespace JSON_Tools.JSON_Tools
                     // in patternProperties, the corresponding value in the object
                     // must validate under that
                     // pattern's subschema in patternProperties.
-                    var patternPropsValidators = patternProps.children
+                    patternPropsValidators = patternProps.children
                         .Select((kv) =>
                         {
                             string pat = kv.Key.Replace("\\\\", "\\");
@@ -550,28 +553,18 @@ namespace JSON_Tools.JSON_Tools
                             return new RegexAndValidator(new Regex(pat, RegexOptions.Compiled), validator);
                         })
                         .ToArray();
-                    patternPropsValidate = (JObject obj, List<JsonLint> lints) =>
-                    {
-                        foreach (var regexAndValidator in patternPropsValidators)
-                        {
-                            var regex = regexAndValidator.regex;
-                            foreach (KeyValuePair<string, JNode> kv in obj.children)
-                            {
-                                if (regex.IsMatch(kv.Key))
-                                {
-                                    regexAndValidator.validator(kv.Value, lints);
-                                    if (lints.Count > maxLintCount)
-                                        return false;
-                                }
-                            }
-                        }
-                        return true;
-                    };
                 }
-                else patternPropsValidate = (obj, lints) => true;
+                ValidationHelperFunc addlPropsValidator;
+                if (schema.children.TryGetValue("additionalProperties", out JNode addlPropsNode))
+                {
+                    // additionalProperties is the schema to use for any key that
+                    //    isn't in properties and doesn't match a regex in patternProperties.
+                    addlPropsValidator = CompileValidationHelperFunc(addlPropsNode, definitions, recursions + 1, maxLintCount, translated);
+                }
+                else addlPropsValidator = (json, lints) => { };
                 return (json, lints) =>
                 {
-                    if (!(json is JObject obj))
+                    if (!(json is JObject obj) || obj.children is null)
                     {
                         lints.Add(ValidationProblemToLint(JsonLintType.SCHEMA_TYPE_MISMATCH,
                             new Dictionary<string, object>
@@ -603,20 +596,42 @@ namespace JSON_Tools.JSON_Tools
                                 return;
                         }
                     }
-                    patternPropsValidate(obj, lints);
+                    foreach (string key in obj.children.Keys)
+                    {
+                        var j = obj.children[key];
+                        bool matchesAnyRegex = false;
+                        if (!(patternPropsValidators is null))
+                        {
+                            foreach (var regexAndValidator in patternPropsValidators)
+                            {
+                                if (regexAndValidator.regex.IsMatch(key))
+                                {
+                                    matchesAnyRegex = true;
+                                    regexAndValidator.validator(j, lints);
+                                    if (lints.Count > maxLintCount)
+                                        return;
+                                }
+                            }
+                        }
+                        if (propsValidators.TryGetValue(key, out var propsValidator))
+                            propsValidator(j, lints);
+                        else if (!matchesAnyRegex)
+                        {
+                            int lintCount = lints.Count;
+                            addlPropsValidator(j, lints);
+                            if (lints.Count > lintCount)
+                            {
+                                lints.Add(ValidationProblemToLint(
+                                    JsonLintType.SCHEMA_ADDITIONAL_PROPERTIES_NOT_VALIDATED,
+                                    new Dictionary<string, object> { { "key", key } },
+                                    obj.position,
+                                    translated
+                                ));
+                            }
+                        }
+                    }
                     if (lints.Count > maxLintCount)
                         return;
-                    foreach (string key in propsValidators.Keys)
-                    {
-                        // for each property name in the schema, make sure that
-                        // the JSON has the corresponding key and that the associated value
-                        // validates with the property name's subschema.
-                        if (!obj.children.TryGetValue(key, out JNode value))
-                            continue;
-                        propsValidators[key](value, lints);
-                        if (lints.Count > maxLintCount)
-                            return;
-                    }
                 };
             }
             if (dtype == Dtype.STR)

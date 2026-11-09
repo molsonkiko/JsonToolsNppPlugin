@@ -55,6 +55,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [8.6.1] - (UNRELEASED) YYYY-MM-DD
 
+### Added
+
+1. Support for [JSON schema validation](/docs/README.md#validating-json-against-json-schema) of `additionalProperties` keyword
+
 ### Fixed
 
 1. Greatly improved the algorithm for laying out forms after translation. Now all the text in every control of every form should be fully visible, no matter what language it's translated into.

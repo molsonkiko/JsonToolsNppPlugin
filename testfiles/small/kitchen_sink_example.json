@@ -2,7 +2,8 @@
     {
         "a": 3,
         "d7": 0,
-        "0xbacDEF = PASS\tqa": "baz j_jrkejjke_.baz"
+        "0xbacDEF = PASS\tqa": "baz j_jrkejjke_.baz",
+        "addkey1": "g1"
     },
     {
         "a": 1.5,
@@ -41,6 +42,7 @@
         "d1": 1,
         "d2": 3,
         "e": "abc",
-        "0x031f9A = FAIL\taqbg": "foo \f\t \rblah.foo"
+        "0x031f9A = FAIL\taqbg": "foo \f\t \rblah.foo",
+        "addkey2": "w2"
     }
 ]
