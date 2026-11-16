@@ -3406,6 +3406,37 @@ namespace JSON_Tools.JSON_Tools
         }
 
         /// <summary>
+        /// s_index(s: string, to_find: string | regex) -> int<br></br>
+        /// Finds the 0-based index of the first instance of to_find in s.<br></br>
+        /// Raises an exception if to_find could not be found in s.
+        /// </summary>
+        /// <param name="args"></param>
+        /// <returns></returns>
+        /// <exception cref="RemesPathException"></exception>
+        public static JNode StrIndex(List<JNode> args)
+        {
+            JNode sNode = args[0], toFindNode = args[1];
+            if (!(sNode.value is string s))
+                throw new RemesPathArgumentException(null, 0, FUNCTIONS["s_index"], sNode.type);
+            if (toFindNode.value is string toFind)
+            {
+                int idx = s.IndexOf(toFind);
+                if (idx < 0)
+                    throw new RemesPathException("s_index(s, toFind) couldn't find substring toFind in string s");
+                return new JNode(idx, Dtype.INT, 0);
+            }
+            else if (toFindNode is JRegex jrx && jrx.regex is Regex rx)
+            {
+                Match mch = rx.Match(s);
+                if (!mch.Success)
+                    throw new RemesPathException("s_index(s, toFind) couldn't match regex toFind in string s");
+                return new JNode(mch.Index, Dtype.INT, 0);
+            }
+            else
+                throw new RemesPathArgumentException(null, 1, FUNCTIONS["s_index"], toFindNode.type);
+        }
+
+        /// <summary>
         /// is_str(x: anything) -> boolean<br></br>
         /// returns true iff is x is a string
         /// </summary>
@@ -3803,6 +3834,7 @@ namespace JSON_Tools.JSON_Tools
             ["s_fa"] = new ArgFunction(StrFindAll, "s_fa", Dtype.ARR, 2, int.MaxValue, true, new Dtype[] { Dtype.STR | Dtype.ITERABLE, Dtype.STR_OR_REGEX, Dtype.BOOL | Dtype.NULL, Dtype.INT}, true, new ArgsTransform((1, Dtype.STR_OR_REGEX, TransformRegex), (2, Dtype.NULL, x => new JNode(false)))),
             ["s_find"] = new ArgFunction(StrFind, "s_find", Dtype.ARR, 2, 2, true, new Dtype[] {Dtype.STR | Dtype.ITERABLE, Dtype.REGEX}),
             ["s_format"] = new ArgFunction(StrFormat, "s_format", Dtype.STR, 1, 5, true, new Dtype[] { Dtype.ANYTHING, Dtype.NULL | Dtype.STR, Dtype.BOOL | Dtype.STR, Dtype.INT | Dtype.STR | Dtype.NULL, Dtype.BOOL | Dtype.NULL }),
+            ["s_index"] = new ArgFunction(StrIndex, "s_index", Dtype.INT, 2, 2, true, new Dtype[] {Dtype.STR | Dtype.ITERABLE, Dtype.STR_OR_REGEX}),
             ["s_len"] = new ArgFunction(StrLen, "s_len", Dtype.INT, 1, 1, true, new Dtype[] {Dtype.STR | Dtype.ITERABLE}),
             ["s_lines"] = new ArgFunction(StrSplitLines, "s_lines", Dtype.ARR, 1, 1, true, new Dtype[] {Dtype.STR | Dtype.ITERABLE}),
             ["s_lower"] = new ArgFunction(StrLower, "s_lower", Dtype.STR, 1, 1, true, new Dtype[] {Dtype.STR | Dtype.ITERABLE}),

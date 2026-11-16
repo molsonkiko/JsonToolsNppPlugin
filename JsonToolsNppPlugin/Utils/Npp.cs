@@ -27,7 +27,7 @@ namespace JSON_Tools.Utils
         /// <summary>
         /// connector to Notepad++
         /// </summary>
-        public static INotepadPPGateway notepad = new NotepadPPGateway();
+        public static NotepadPPGateway notepad = new NotepadPPGateway();
 
         public static readonly int[] nppVersion = notepad.GetNppVersion();
 
@@ -212,8 +212,7 @@ namespace JSON_Tools.Utils
         public static string AssemblyVersionString()
         {
             string version = Assembly.GetExecutingAssembly().GetName().Version.ToString();
-            while (version.EndsWith(".0"))
-                version = version.Substring(0, version.Length - 2);
+            version = RemoveTrailingDot0s(version);
 #if DEBUG
             return $"{version} Debug";
 #else
@@ -333,8 +332,16 @@ namespace JSON_Tools.Utils
         private static string NppVersionString(bool include32bitVs64bit)
         {
             int[] nppVer = notepad.GetNppVersion();
-            string nppVerStr = $"{nppVer[0]}.{nppVer[1]}.{nppVer[2]}";
+            string nppVerStr = $"{nppVer[0]}.{nppVer[1]}.{nppVer[2]}.{nppVer[3]}";
+            nppVerStr = RemoveTrailingDot0s(nppVerStr);
             return include32bitVs64bit ? $"{nppVerStr} {IntPtr.Size * 8}bit" : nppVerStr;
+        }
+
+        private static string RemoveTrailingDot0s(string versionStr)
+        {
+            while (versionStr.EndsWith(".0"))
+                versionStr = versionStr.Substring(0, versionStr.Length - 2);
+            return versionStr;
         }
     }
 

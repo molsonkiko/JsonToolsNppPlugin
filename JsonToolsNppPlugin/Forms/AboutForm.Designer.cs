@@ -99,7 +99,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(471, 486);
+            this.ClientSize = new System.Drawing.Size(481, 486);
             this.Controls.Add(this.ThanksWowLinkLabel);
             this.Controls.Add(this.DebugInfoLabel);
             this.Controls.Add(this.Description);

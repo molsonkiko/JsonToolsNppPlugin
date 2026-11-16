@@ -9,67 +9,11 @@ using JSON_Tools.Utils;
 
 namespace Kbg.NppPluginNET.PluginInfrastructure
 {
-	public interface INotepadPPGateway
-	{
-		void FileNew();
-
-		void AddToolbarIcon(int funcItemsIndex, toolbarIcons icon);
-		void AddToolbarIcon(int funcItemsIndex, Bitmap icon);
-		string GetNppPath();
-		string GetPluginConfigPath();
-		string GetCurrentFilePath();
-		unsafe string GetFilePath(IntPtr bufferId);
-		void SetCurrentLanguage(LangType language);
-		bool OpenFile(string path);
-		bool SaveCurrentFile();
-		void ShowDockingForm(System.Windows.Forms.Form form);
-		void HideDockingForm(System.Windows.Forms.Form form);
-		Color GetDefaultForegroundColor();
-		Color GetDefaultBackgroundColor();
-		string GetConfigDirectory();
-		int[] GetNppVersion();
-		string[] GetOpenFileNames();
-		void SetCurrentBufferInternalName(string newName);
-		void SetStatusBarSection(string message, StatusBarSection section);
-		/// <summary>
-		/// Register a modeless form (i.e., a form that doesn't block the parent application until closed)<br></br>
-		/// with Notepad++ using NPPM_MODELESSDIALOG<br></br>
-		/// If you don't do this, Notepad++ may intercept some keystrokes in unintended ways.
-		/// </summary>
-		/// <param name="formHandle">the Handle attribute of a Windows form</param>
-		void AddModelessDialog(IntPtr formHandle);
-		/// <summary>
-		/// unregister a modelesss form that was registered with AddModelessDialog.<br></br>
-		/// This MUST be called in the Dispose method of the form, BEFORE the components of the form are disposed.
-		/// </summary>
-		/// <param name="formHandle">the Handle attribute of a Windows form</param>
-		void RemoveModelessDialog(IntPtr formHandle);
-
-        /// <summary>
-        /// Introduced in Notepad++ 8.5.6.<br></br>
-        /// NPPM_ALLOCATEINDICATOR: allocate one or more unused indicator IDs,
-        /// which can then be assigned styles and used to style regions of text.<br></br>
-        /// returns false and sets indicators to null if numberOfIndicators is less than 1, or if the requested number of indicators could not be allocated.<br></br>
-        /// Otherwise, returns true, and sets indicators to an array of numberOfIndicators indicator IDs.<br></br>
-        /// See https://www.scintilla.org/ScintillaDoc.html#Indicators for more info on the indicator API.
-        /// </summary>
-        /// <param name="numberOfIndicators">number of consecutive indicator IDs to allocate</param>
-        /// <returns></returns>
-        bool AllocateIndicators(int numberOfIndicators, out int[] indicators);
-
-		BufferEncoding GetBufferEncoding(IntPtr bufferID);
-
-		void SetBufferEncoding(IntPtr bufferID, BufferEncoding bufferEncoding);
-
-		IntPtr GetCurrentBufferID();
-
-    }
-
 	/// <summary>
 	/// This class holds helpers for sending messages defined in the Msgs_h.cs file. It is at the moment
 	/// incomplete. Please help fill in the blanks.
 	/// </summary>
-	public class NotepadPPGateway : INotepadPPGateway
+	public class NotepadPPGateway
 	{
 		private const int Unused = 0;
 
@@ -213,26 +157,35 @@ namespace Kbg.NppPluginNET.PluginInfrastructure
 			return sbIniFilePath.ToString();
 		}
 
-		/// <summary>
-		/// 3-int array: {major, minor, bugfix}<br></br>
-		/// Thus GetNppVersion() would return {8, 5, 0} for version 8.5.0
-		/// and {7, 7, 1} for version 7.7.1
-		/// </summary>
-		/// <returns></returns>
-		public int[] GetNppVersion()
-		{
-			int version = Win32.SendMessage(PluginBase.nppData._nppHandle, (uint)NppMsg.NPPM_GETNPPVERSION, 0, 0).ToInt32();
-			int major = version >> 16;
-			int minor = Math.DivRem(version & 0xffff, 10, out int bugfix);
-			if (minor == 0)
-				(bugfix, minor) = (minor, bugfix);
-			return new int[] { major, minor, bugfix };
+        /// <summary>
+        /// 4-int array: {major, minor, bugfix1, bugfix2}<br></br>
+        /// Thus GetNppVersion() would return {8, 5, 0, 0} for version 8.5.0
+        /// and {7, 7, 1, 0} for version 7.7.1
+        /// and {11, 1, 5, 1} for version 11.1.5.1
+        /// </summary>
+        /// <returns></returns>
+        public int[] GetNppVersion()
+        {
+            int version = Win32.SendMessage(PluginBase.nppData._nppHandle, (uint)NppMsg.NPPM_GETNPPVERSION, 1, 0).ToInt32();
+            int major = version >> 16;
+			int loword = version & 0xffff;
+			int minor = 0, bugfix1 = 0, bugfix2 = 0;
+			if (loword < 10)
+				minor = loword;
+			else if (loword < 100)
+				minor = Math.DivRem(loword, 10, out bugfix1);
+			else
+			{
+				minor = Math.DivRem(version & 0xffff, 100, out int bugfix);
+				bugfix1 = Math.DivRem(bugfix, 10, out bugfix2);
+			}
+            return new int[] { major, minor, bugfix1, bugfix2 };
         }
 
-		/// <summary>
-		/// Get all open filenames in both views (all in first view, then all in second view).
-		/// </summary>
-		/// <returns></returns>
+        /// <summary>
+        /// Get all open filenames in both views (all in first view, then all in second view).
+        /// </summary>
+        /// <returns></returns>
         public string[] GetOpenFileNames()
         {
 			var bufs = new List<string>();
@@ -251,11 +204,22 @@ namespace Kbg.NppPluginNET.PluginInfrastructure
 			return bufs.ToArray();
         }
 
-		public void AddModelessDialog(IntPtr formHandle)
+        /// <summary>
+        /// Register a modeless form (i.e., a form that doesn't block the parent application until closed)<br></br>
+        /// with Notepad++ using NPPM_MODELESSDIALOG<br></br>
+        /// If you don't do this, Notepad++ may intercept some keystrokes in unintended ways.
+        /// </summary>
+        /// <param name="formHandle">the Handle attribute of a Windows form</param>
+        public void AddModelessDialog(IntPtr formHandle)
 		{
 			Win32.SendMessage(PluginBase.nppData._nppHandle, (uint)NppMsg.NPPM_MODELESSDIALOG, IntPtr.Zero, formHandle);
 		}
 
+        /// <summary>
+        /// unregister a modelesss form that was registered with AddModelessDialog.<br></br>
+        /// This MUST be called in the Dispose method of the form, BEFORE the components of the form are disposed.
+        /// </summary>
+        /// <param name="formHandle">the Handle attribute of a Windows form</param>
         public void RemoveModelessDialog(IntPtr formHandle)
         {
             Win32.SendMessage(PluginBase.nppData._nppHandle, (uint)NppMsg.NPPM_MODELESSDIALOG, new IntPtr(1), formHandle);
@@ -297,6 +261,16 @@ namespace Kbg.NppPluginNET.PluginInfrastructure
 			Win32.SendMessage(PluginBase.nppData._nppHandle, (uint)NppMsg.NPPM_SETSTATUSBAR, (int)section, message);
 		}
 
+        /// <summary>
+        /// Introduced in Notepad++ 8.5.6.<br></br>
+        /// NPPM_ALLOCATEINDICATOR: allocate one or more unused indicator IDs,
+        /// which can then be assigned styles and used to style regions of text.<br></br>
+        /// returns false and sets indicators to null if numberOfIndicators is less than 1, or if the requested number of indicators could not be allocated.<br></br>
+        /// Otherwise, returns true, and sets indicators to an array of numberOfIndicators indicator IDs.<br></br>
+        /// See https://www.scintilla.org/ScintillaDoc.html#Indicators for more info on the indicator API.
+        /// </summary>
+        /// <param name="numberOfIndicators">number of consecutive indicator IDs to allocate</param>
+        /// <returns></returns>
         public unsafe bool AllocateIndicators(int numberOfIndicators, out int[] indicators)
         {
             indicators = null;

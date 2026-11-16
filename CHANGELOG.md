@@ -52,16 +52,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Add warning to users when they attempt to use features like [Path to current position](/docs/README.md#path-to-current-position) on a non-UTF8 file with non-ASCII characters (see release notes for [8.5.0](#850---2026-03-04) below), since those features currently will simply not work correctly and the user will only understand why if they read the documentation.
 - Hard-to-reproduce issue where GrepperForm occasionally just completely loses its JSON. Appears to be triggered *sometimes* when clicking the "Submit query" button in the GrepperForm's tree view or when clicking the "View results in buffer" button
 - Hard-to-reproduce issue where sometimes clicking on the root treenode in the tree viewer just makes the node disappear rather than expanding it
+- Issue where, in a fresh install of JsonTools, the TreeViewer's width is too narrow.
+    - Because of arcane interactions between WinForms and Notepad++, changing the width of the TreeViewer programmatically doesn't affect the width of the docking form that the user sees.
 
 ## [8.6.1] - (UNRELEASED) YYYY-MM-DD
 
 ### Added
 
 1. Support for [JSON schema validation](/docs/README.md#validating-json-against-json-schema) of `additionalProperties` keyword
+2. RemesPath [`s_index` function](/docs/RemesPath.md#vectorized-functions) to find the location of the first index of a substring or regex in another string.
 
 ### Fixed
 
 1. Greatly improved the algorithm for laying out forms after translation. Now all the text in every control of every form should be fully visible, no matter what language it's translated into.
+2. Notepad++ version string now should display correctly for all versions of Notepad++. Previously there were weird issues like version 8.9.8.1 being displayed as 8.98.1.
 
 ## [8.6.0] - 2026-10-26
 

@@ -319,6 +319,8 @@ namespace JSON_Tools.Tests
                 new Query_DesiredResult("s_slice(str(@.foo[2]), -3)", "[\"6\", \"7\", \"8\"]"),
                 new Query_DesiredResult("s_slice(j`[\"abc\", \"bced\", \"g\"]`, -1)", "[\"c\", \"d\", \"g\"]"),
                 new Query_DesiredResult("s_slice(j`[\"ca\", \"bcddddd\", \"efg\"]`, -2)", "[\"c\", \"d\", \"f\"]"),
+                new Query_DesiredResult("s_index(j`[\"abc\", \"cab\", \"ddeabyab\"]`, ab)", "[0, 1, 3]"),
+                new Query_DesiredResult("s_index(append(@.bar.b, wxyzaab), g`ab*`)", "[0, 1, 4]"),
                 new Query_DesiredResult("sorted(flatten(@.guzo, 2))", "[1, 2, 3]"),
                 new Query_DesiredResult("keys(@)", "[\"foo\", \"bar\", \"baz\", \"quz\", \"jub\", \"guzo\", \"7\", \"_\"]"),
                 new Query_DesiredResult("values(@.bar)[:]", "[false, [\"a`g\", \"bah\"]]"),
@@ -1093,6 +1095,8 @@ namespace JSON_Tools.Tests
                 new []{"group_by(@, -4)", "[[1, 2], [2, 3]]"},
                 new []{"s_slice(@, -4)", "[\"abc\", \"cde\"]"},
                 new []{"s_slice(@, 7)", "[\"abc\", \"cde\"]"},
+                new []{"s_index(@, q)", "\"abc\""},
+                new []{"s_index(@, g`[ab]`)", "[\"cde\", \"z\"]"},
                 new []{"s_slice(*@)", "[\"abc\", 1, 2]"}, // * spread operator spreading an array that would cause function to have too many args
                 new []{"s_slice(*@)", "[\"abc\"]"}, // * spread operator spreading an array that would cause function to have too few args
                 new []{"s_slice(*@)", "[\"abc\", \"b\"]"}, // * spread operator spreading an array that would cause function to have arg of wrong type

@@ -1062,6 +1062,12 @@ If the fourth argument (`indent`, default 4) is an integer, the indent for prett
 * if `print_style` is `p`, pretty-printed PPrint-style.
 
 ----
+`s_index(s: string, to_find: string | regex) -> int`
+
+Returns the 0-based index of the first instance of to_find in s.
+Raises an exception if to_find could not be found in s.
+
+----
 `s_len(x: string) -> int`
 
 The length of string x, when encoded in UTF-16. In brief, this means that most characters count for 1, but some characters like 😀 count for 2 or more.
