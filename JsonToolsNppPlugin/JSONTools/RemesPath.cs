@@ -2177,6 +2177,10 @@ namespace JSON_Tools.JSON_Tools
                 {
                     var withargs = new ArgFunctionWithArgs(fun, args);
                     fun.PadToMaxArgs(args);
+                    if (fun.usesContext)
+                    {
+                        args.Add(context);
+                    }
                     return new Obj_Pos(ApplyArgFunction(withargs), pos);
                 }
             }

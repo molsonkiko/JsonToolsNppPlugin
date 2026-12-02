@@ -907,7 +907,7 @@ This tool can only validate the following keywords:
 * [properties](https://json-schema.org/draft/2020-12/json-schema-core.html#name-properties)
 * [required](https://json-schema.org/draft/2020-12/json-schema-validation.html#name-required)
 * [patternProperties](https://json-schema.org/draft/2020-12/json-schema-core.html#name-patternproperties) (*added in version 4.8.2*)
-* [additionalProperties](https://json-schema.org/understanding-json-schema/reference/object#additionalproperties) (*added in [version 8.6.1](/CHANGELOG.md#861---unreleased-yyyy-mm-dd)*)
+* [additionalProperties](https://json-schema.org/understanding-json-schema/reference/object#additionalproperties) (*added in [version 8.7](/CHANGELOG.md#870---unreleased-yyyy-mm-dd)*)
 
 ### Keywords for arrays
 * [items](https://json-schema.org/draft/2020-12/json-schema-core.html#name-items)

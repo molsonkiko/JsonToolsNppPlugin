@@ -984,6 +984,11 @@ namespace JSON_Tools.JSON_Tools
         /// and the and() and or() functions short-circuiting the same way as the corresponding binops in Python.
         /// </summary>
         public bool conditionalExecution { get; private set; }
+        /// <summary>
+        /// iff true, this function uses context specific to that query (i.e., its JQueryContext),<br></br>
+        /// which is passed into the function as its last arg after the user-supplied args
+        /// </summary>
+        public bool usesContext { get; private set; }
 
         /// <summary>
         /// A function whose arguments must be given in parentheses (e.g., len(x), concat(x, y), s_mul(abc, 3).<br></br>
@@ -998,9 +1003,10 @@ namespace JSON_Tools.JSON_Tools
         /// <param name="maxArgs">the maximum number of args</param>
         /// <param name="isVectorized">if true, the function is applied to each value in an object or each child of an array, rather than to the object/array itself (this applies only to the first arg)</param>
         /// <param name="inputTypes">must have maxArgs values (the i^th value indicates the acceptable types for the i^th arg), or minArgs + 1 values if maxArgs is int.MaxValue</param>
-        /// <param name="isDeterministic">if false, the function outputs a random value</param>
+        /// <param name="isDeterministic">if false, the function's value cannot be cached even if it is called on a compile-time constant. This is usually because the function returns a random value.</param>
         /// <param name="argsTransform">transformations that are applied to any number of arguments at compile time</param>
         /// <param name="conditionalExecution">whether the function's excution of one or more arguments is conditional on something</param>
+        ///<param name="usesContext">whether the JQueryContext for the function's query is passed in after the user-supplied args</param>
         public ArgFunction(Func<List<JNode>, JNode> function,
             string name,
             Dtype type,
@@ -1010,7 +1016,8 @@ namespace JSON_Tools.JSON_Tools
             Dtype[] inputTypes,
             bool isDeterministic = true,
             ArgsTransform argsTransform = null,
-            bool conditionalExecution = false)
+            bool conditionalExecution = false,
+            bool usesContext = false)
         {
             Call = function;
             this.name = name;
@@ -1022,6 +1029,7 @@ namespace JSON_Tools.JSON_Tools
             this.isDeterministic = isDeterministic;
             this.argsTransform = argsTransform;
             this.conditionalExecution = conditionalExecution;
+            this.usesContext = usesContext;
         }
 
         /// <summary>
@@ -2364,6 +2372,26 @@ namespace JSON_Tools.JSON_Tools
             }
             else throw new RemesPathException("First argument to Pivot must be an array of arrays or an array of objects");
             return new JObject(0, piv);
+        }
+
+        /// <summary>
+        /// print(...: anything) -> int<br></br>
+        /// For each arg, write the string representation of that arg to <see cref="JQueryContext.PRINT_LOG_FNAME">
+        /// after this query is done executing.<br></br>
+        /// Returns the total number of characters written.
+        /// </summary>
+        public static JNode Print(List<JNode> args)
+        {
+            JQueryContext context = (JQueryContext)args[args.Count - 1];
+            int totalCharsPrinted = 0;
+            for (int ii = 0; ii < args.Count - 1; ii++)
+            {
+                string thingPrinted = args[ii].ValueOrToString();
+                totalCharsPrinted += thingPrinted.Length + 2;
+                context.printFunctionSB.Append(thingPrinted);
+                context.printFunctionSB.Append("\r\n");
+            }
+            return new JNode(totalCharsPrinted, Dtype.INT, 0);
         }
 
         /// <summary>
@@ -3793,6 +3821,7 @@ namespace JSON_Tools.JSON_Tools
             ["or"] = new ArgFunction(Or, "or", Dtype.BOOL, 2, int.MaxValue, false, new Dtype[] {Dtype.ANYTHING | Dtype.FUNCTION, Dtype.ANYTHING | Dtype.FUNCTION, Dtype.ANYTHING | Dtype.FUNCTION}, conditionalExecution: true),
             ["path_map"] = new ArgFunction(PathMap, "path_map", Dtype.OBJ, 1, 1, false, new Dtype[] {Dtype.ITERABLE}),
             ["pivot"] = new ArgFunction(Pivot, "pivot", Dtype.OBJ, 3, int.MaxValue, false, new Dtype[] { Dtype.ARR, Dtype.STR | Dtype.INT, Dtype.STR | Dtype.INT, /* any # of args */ Dtype.STR | Dtype.INT }),
+            ["print"] = new ArgFunction(Print, "print", Dtype.INT, 1, int.MaxValue, false, new Dtype[] {Dtype.ANYTHING, Dtype.ANYTHING}, isDeterministic: false, usesContext: true),
             ["quantile"] = new ArgFunction(Quantile, "quantile", Dtype.FLOAT, 2, 2, false, new Dtype[] {Dtype.ARR, Dtype.FLOAT}),
             ["rand"] = new ArgFunction(RandomFrom0To1, "rand", Dtype.FLOAT, 0, 0, false, new Dtype[] {}, false),
             ["rand_schema"] = new ArgFunction(RandomFromSchema, "rand_schema", Dtype.ANYTHING, 1, 5, false, new Dtype[] { Dtype.OBJ, Dtype.INT, Dtype.INT, Dtype.BOOL, Dtype.BOOL }, isDeterministic: false),

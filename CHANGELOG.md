@@ -55,12 +55,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Issue where, in a fresh install of JsonTools, the TreeViewer's width is too narrow.
     - Because of arcane interactions between WinForms and Notepad++, changing the width of the TreeViewer programmatically doesn't affect the width of the docking form that the user sees.
 
-## [8.6.1] - (UNRELEASED) YYYY-MM-DD
+## [8.7.0] - (UNRELEASED) YYYY-MM-DD
 
 ### Added
 
 1. Support for [JSON schema validation](/docs/README.md#validating-json-against-json-schema) of `additionalProperties` keyword
 2. RemesPath [`s_index` function](/docs/RemesPath.md#vectorized-functions) to find the location of the first index of a substring or regex in another string.
+3. RemesPath [`print` function](/docs/RemesPath.md#non-vectorized-functions), which can print information to a log file and also display the printed information in a message box.
 
 ### Fixed
 

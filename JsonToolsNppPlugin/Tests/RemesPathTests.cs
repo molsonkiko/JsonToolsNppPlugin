@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
+using System.IO;
 using System.Linq;
+using System.Text;
 using JSON_Tools.JSON_Tools;
 using JSON_Tools.Utils;
+using Kbg.NppPluginNET;
 using static JSON_Tools.Tests.RemesParserTester;
 
 namespace JSON_Tools.Tests
@@ -1275,6 +1279,191 @@ namespace JSON_Tools.Tests
                 catch { }
             }
 
+            Npp.AddLine($"Failed {testsFailed} tests.");
+            Npp.AddLine($"Passed {ii - testsFailed} tests.");
+            return testsFailed > 0;
+        }
+    }
+
+    /// <summary>
+    /// test the print() function
+    /// </summary>
+    public class RemesPathPrintTester
+    {
+        public static bool Test()
+        {
+            JsonParser jsonParser = new JsonParser();
+            RemesParser remesParser = new RemesParser();
+            FileInfo printLogFile = new FileInfo(JQueryContext.printLogFullFname);
+
+            var testCases = new (string inp, string query, string desiredOut, string desiredPrinted)[]
+            {
+                (
+                     "\"foo, barjre;bj\"",
+                     "s_sub(@, g`[a-z]+`, str(print(f`match is {@[0]}`)))",
+                     "\"14, 17;13\"",
+                     "match is foo\r\nmatch is barjre\r\nmatch is bj\r\n"
+                ),
+                (
+                    "[[1], [7, 3], [8, 9, 5], [9, 10, 11], [12]]",
+                    "for x = @; ifelse(len(x) < 3, print(x), nomatch); end for;",
+                    "[[1], [7, 3], [8, 9, 5], [9, 10, 11], [12]]",
+                    "[1]\r\n[7, 3]\r\n[12]\r\n"
+                ),
+                (
+                    "[{\"a\": 1, \"b\": true}, {\"a\": 2, \"b\": [null]}]",
+                    "@[:]->print(`===`, f`a is {@.a}`, f`b is {@.b}`)", // 3 args to print func
+                    "[24, 26]",
+                    "===\r\na is 1\r\nb is true\r\n===\r\na is 2\r\nb is [null]\r\n"
+                ),
+                (
+                    "[1, {\"r\" :-7.5}, [\n\t\"q\"\n]]",
+                    "print(@[0], @[1]); print(@[2]); @[1]", // 2 args to print func; output is not related to print func
+                    "{\"r\": -7.5}",
+                    "1\r\n{\"r\": -7.5}\r\n[\"q\"]\r\n"
+                ),
+                (
+                    "[1, 2, [\"q\"]]",
+                    "var two = @[2]; var foo = `FOO`; print(f`foo is {foo}`, f`two is {two}`); two[0] < 3", // throws exception, but the print() function should still output to the file.
+                    null, // no output because of exception
+                    "foo is FOO\r\ntwo is [\"q\"]\r\n"
+                ),
+                (
+                    "[1, 2, [2.5]]",
+                    "var two = @[2]; var foo = `FOO`; print(f`foo is {foo}`, f`two is {two}`); two[0] < 3", // same query that threw exception before, but now works
+                    "true",
+                    "foo is FOO\r\ntwo is [2.5]\r\n"
+                ),
+                (
+                    "1",
+                    "print(foo)", // verify that printing a constant does something and isn't cached
+                    "5",
+                    "foo\r\n"
+                ),
+                (
+                    "1",
+                    "var b = B; print(a,b)", // verify that printing two constants does something and isn't cached
+                    "6",
+                    "a\r\nB\r\n"
+                ),
+                (
+                    "[1, 2]",
+                    "print(@[0], blah, @[1] < 3)", // verify that simple print statement works
+                    "15",
+                    "1\r\nblah\r\ntrue\r\n"
+                ),
+                (
+                    "[1, null]",
+                    "print(@[0], blah, @[1] < 3)", // verify that there is no output when an exception is thrown inside the print function
+                    null,
+                    ""
+                ),
+                (
+                    "[1.5, -2, true]",
+                    "for x = range(len(@)); var atx = at(@, x); print(atx); atx = str(@)*2; end for; @", // verify that print statement in a mutator for loop works
+                    "[\"1.51.5\", \"-2-2\", \"truetrue\"]",
+                    "1.5\r\n-2\r\ntrue\r\n"
+                ),
+                (
+                    "[1.5, -2, true]",
+                    "@[1] = foo; print(@[1:])", // verify that print statement as the last statement of a mutator works
+                    "15",
+                    "[\"foo\", true]\r\n"
+                ),
+                (
+                    "[1, 2.5]",
+                    "print(@[1]); @[1] = bar", // verify that print statement as the first statement of a mutator works
+                    "[1, \"bar\"]",
+                    "2.5\r\n"
+                ),
+            };
+            int ii = 0;
+            int testsFailed = 0;
+            int failuresPerTest = 2;
+            var desiredFileContentsSb = new StringBuilder();
+            JQueryContext.hasPrintedThisSession = false; // reset the print log file
+
+            foreach ((string inp, string query, string desiredOut, string desiredPrinted) in testCases)
+            {
+                ii += failuresPerTest;
+                JNode inpNode;
+                try
+                {
+                    inpNode = jsonParser.Parse(inp);
+                }
+                catch (Exception ex)
+                {
+                    testsFailed += failuresPerTest;
+                    Npp.AddLine($"Tried to parse input {inp}\r\nGot exception {ex}");
+                    continue;
+                }
+                JQueryContext context;
+                try
+                {
+                    context = (JQueryContext)remesParser.Compile(query);
+                }
+                catch (Exception ex)
+                {
+                    testsFailed += failuresPerTest;
+                    Npp.AddLine($"Query {query} did not compile to JQueryContext due to exception:\r\n{ex}");
+                    continue;
+                }
+                JNode result = null;
+                bool threw = false;
+                try
+                {
+                    result = context.Operate(inpNode);
+                }
+                catch (Exception ex2)
+                {
+                    if (!(desiredOut is null))
+                    {
+                        testsFailed += failuresPerTest;
+                        Npp.AddLine($"While executing query {query} on input {inp}, got unexpected exception:\r\n{ex2}");
+                        continue;
+                    }
+                    threw = true;
+                }
+                if (desiredOut is null)
+                {
+                    if (!threw)
+                    {
+                        testsFailed++;
+                        Npp.AddLine($"While executing query {query} on input {inp}, expected exception but returned {inpNode.ToString()}");
+                    }
+                }
+                else if (result.ToString() != desiredOut)
+                {
+                    testsFailed++;
+                    Npp.AddLine($"Expected executing query {query} on input {inp} to return {desiredOut} but got {result.ToString()}");
+                }
+                string printed = context.printFunctionSB.ToString();
+                desiredFileContentsSb.Append(desiredPrinted);
+                if (printed != desiredPrinted)
+                {
+                    testsFailed++;
+                    Npp.AddLine($"While executing query {query} on input {inp}, expected print output {desiredPrinted} but instead printed {JNode.StrToString(printed, true)}");
+                }
+            }
+            string fileContents = null;
+            try
+            {
+                using (var fp = new StreamReader(printLogFile.OpenRead(), Encoding.UTF8, true))
+                {
+                    fileContents = fp.ReadToEnd();
+                }
+            }
+            catch (Exception ex3)
+            {
+                testsFailed++;
+                Npp.AddLine($"Could not open print log file, got exception {ex3}");
+            }
+            string desiredFileContents = desiredFileContentsSb.ToString();
+            if (fileContents != null && fileContents != desiredFileContents)
+            {
+                testsFailed++;
+                Npp.AddLine($"Expected print log file to have contents the following contents:\r\n{desiredFileContents}\r\n~~~~~~~~~~\r\nGOT CONTENTS:\r\n{fileContents}");
+            }
             Npp.AddLine($"Failed {testsFailed} tests.");
             Npp.AddLine($"Passed {ii - testsFailed} tests.");
             return testsFailed > 0;

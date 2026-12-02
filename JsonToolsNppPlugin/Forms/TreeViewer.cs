@@ -473,6 +473,8 @@ namespace JSON_Tools.Forms
             try
             {
                 queryFunc = remesParser.Compile(query);
+                if (queryFunc is JQueryContext ctx)
+                    ctx.printCallback = () => MessageBox.Show(ctx.printFunctionSB.ToString(), "Print output", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

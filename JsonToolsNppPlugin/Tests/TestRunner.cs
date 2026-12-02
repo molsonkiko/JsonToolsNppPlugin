@@ -46,6 +46,7 @@ namespace JSON_Tools.Tests
                 (RemesPathAssignmentTester.Test, "RemesPath assignment operations", false, false),
                 (() => RemesPathFuzzTester.Test(3750, 16), fuzzTestName, false, false),
                 (RemesPathComplexQueryTester.Test, "multi-statement queries in RemesPath", false, false),
+                (RemesPathPrintTester.Test, "print function in RemesPath", true, true),
                 
                 (JsonSchemaMakerTester.Test, "JsonSchema generator", false, false),
                 (JsonSchemaValidatorTester.Test, "JsonSchema validator", false, false),

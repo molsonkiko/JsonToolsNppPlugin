@@ -545,6 +545,15 @@ as input, `pivot(@, a, b, c)` returns
 ```
 
 ----
+`print(...: anything) -> int`
+
+[*Added in v8.7*](/CHANGELOG.md#870---unreleased-yyyy-mm-dd)
+
+For each arg, write the string representation of that arg to RemesPathPrintLog.txt (in the JsonTools plugin config directory) after this query is done executing.
+
+Returns the total number of characters written.
+
+----
 `quantile(x: array, q: float) -> float`
 
 x must contain only numbers.
@@ -1064,7 +1073,10 @@ If the fourth argument (`indent`, default 4) is an integer, the indent for prett
 ----
 `s_index(s: string, to_find: string | regex) -> int`
 
+[*Added in v8.7*](/CHANGELOG.md#870---unreleased-yyyy-mm-dd)
+
 Returns the 0-based index of the first instance of to_find in s.
+
 Raises an exception if to_find could not be found in s.
 
 ----

@@ -1,7 +1,7 @@
-Test results for JsonTools v8.6.0.3 on Notepad++ 8.9.9 64bit
+Test results for JsonTools v8.6.0.4 on Notepad++ 8.9.3 64bit
 NOTE: Ctrl-F (regular expressions *on*) for "Failed [1-9]\d*" to find all failed tests
-TESTS FAILED: YAML dumper
-Tests started at 2026-11-16 10:58:42 and lasted 7.95 seconds
+TESTS FAILED: YAML dumper, performance and correctness of parsing and dumping arrays of non-integer numbers
+Tests started at 2026-12-01 23:06:48 and lasted 8.827 seconds
 =========================
 Testing JNode Copy method
 =========================
@@ -137,6 +137,12 @@ The queried JSON in the RemesParser complex query tests is named foo:{"foo": [[0
 Failed 0 tests.
 Passed 21 tests.
 =========================
+Testing print function in RemesPath
+=========================
+
+Failed 0 tests.
+Passed 26 tests.
+=========================
 Testing JsonSchema generator
 =========================
 
@@ -207,33 +213,33 @@ Testing JsonParser performance
 
 Preview of json: [{"A": "Ky'c^g#~)0", "a": 1850111954, "b": 9318359041, "B": "Oyi:/ xxe2", "C": "sKCSa_^7Gg", "c": 7974777124, "d": 2670309238, "D": "0d_K)HmX!.", "E": ".uM*Z{0EJ_", "e": 6958410336, "f": 8050244728, "F": "1%SG_A!xB\t", "g": 3799657125, "G": "il1^k\\\nat*", "H": {"a": 6079042826, "b": 7292804611, "c"
 ...
-To convert JSON string of size 89556 into JNode took 2.27 +/- 3.064 ms over 32 trials
-Load times (ms): 1, 0, 1, 3, 17, 1, 0, 3, 0, 0, 3, 0, 0, 0, 3, 0, 0, 3, 0, 0, 0, 6, 0, 0, 3, 0, 0, 0, 2, 0, 0, 3
+To convert JSON string of size 89556 into JNode took 1.504 +/- 1.024 ms over 32 trials
+Load times (ms): 0, 0, 0, 2, 0, 0, 3, 0, 0, 1, 2, 0, 0, 4, 0, 0, 1, 2, 0, 0, 3, 0, 0, 0, 2, 0, 0, 3, 0, 0, 0, 2
 =========================
 Performance tests for RemesPath (float arithmetic)
 =========================
 
-Compiling query "@[@[:].a * @[:].t < @[:].e]" took 0.043 ms the first time, including approximately 0.057 ms to tokenize the query. Subsequent executions are effectively free due to caching.
-To run pre-compiled query "@[@[:].a * @[:].t < @[:].e]" on JNode from JSON of size 89556 into took 0.016 +/- 0.005 ms over 40 trials
-Query times (ms): 0.04, 0.016, 0.015, 0.014, 0.015, 0.014, 0.015, 0.015, 0.014, 0.015, 0.015, 0.015, 0.014, 0.018, 0.014, 0.014, 0.014, 0.015, 0.014, 0.016, 0.014, 0.015, 0.014, 0.014, 0.015, 0.014, 0.014, 0.015, 0.015, 0.015, 0.015, 0.014, 0.015, 0.015, 0.014, 0.015, 0.015, 0.016, 0.035, 0.015
+Compiling query "@[@[:].a * @[:].t < @[:].e]" took 0.088 ms the first time, including approximately 0.059 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+To run pre-compiled query "@[@[:].a * @[:].t < @[:].e]" on JNode from JSON of size 89556 into took 0.023 +/- 0.01 ms over 40 trials
+Query times (ms): 0.07, 0.028, 0.025, 0.025, 0.024, 0.024, 0.043, 0.026, 0.024, 0.024, 0.024, 0.025, 0.024, 0.024, 0.024, 0.025, 0.024, 0.025, 0.025, 0.024, 0.024, 0.038, 0.025, 0.024, 0.024, 0.026, 0.015, 0.015, 0.014, 0.014, 0.015, 0.015, 0.014, 0.015, 0.015, 0.014, 0.015, 0.015, 0.015, 0.014
 Preview of result: [{"A": "Ky'c^g#~)0", "a": 1850111954, "b": 9318359041, "B": "Oyi:/ xxe2", "C": "sKCSa_^7Gg", "c": 7974777124, "d": 2670309238, "D": "0d_K)HmX!.", "E": ".uM*Z{0EJ_", "e": 6958410336, "f": 8050244728, "F": "1%SG_A!xB\t", "g": 3799657125, "G": "il1^k\\\nat*", "H": {"a": 6079042826, "b": 7292804611, "c"
 ...
 =========================
 Performance tests for RemesPath (string operations)
 =========================
 
-Compiling query "@[@[:].z =~ `(?i)[a-z]{5}`]" took 0.029 ms the first time, including approximately 0.034 ms to tokenize the query. Subsequent executions are effectively free due to caching.
-To run pre-compiled query "@[@[:].z =~ `(?i)[a-z]{5}`]" on JNode from JSON of size 89556 into took 0.034 +/- 0.005 ms over 40 trials
-Query times (ms): 0.061, 0.035, 0.032, 0.033, 0.032, 0.032, 0.033, 0.032, 0.032, 0.032, 0.032, 0.032, 0.033, 0.032, 0.032, 0.033, 0.031, 0.032, 0.032, 0.032, 0.032, 0.033, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.049, 0.04, 0.039, 0.032, 0.033, 0.034
+Compiling query "@[@[:].z =~ `(?i)[a-z]{5}`]" took 0.026 ms the first time, including approximately 0.028 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+To run pre-compiled query "@[@[:].z =~ `(?i)[a-z]{5}`]" on JNode from JSON of size 89556 into took 0.035 +/- 0.005 ms over 40 trials
+Query times (ms): 0.057, 0.034, 0.033, 0.033, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.033, 0.032, 0.049, 0.033, 0.032, 0.032, 0.033, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.032, 0.044, 0.039, 0.041, 0.042, 0.038, 0.042
 Preview of result: [{"A": "\n]o1VQ5t6g", "a": 4710024278, "b": 3268860721, "B": "g4Y7+ew^.v", "C": "<E_7XL7YS`", "c": 4921465277, "d": 9420665097, "D": "Q&S>NK<OOn", "E": "M?6Ll1W\nFM", "e": 4146283970, "f": 8384193493, "F": "z[jPvslL\tc", "g": 1578133296, "G": "m'M4h,`|Wk", "H": {"a": 5184250383, "b": 5337791147, "c"
 ...
 =========================
 Performance tests for RemesPath (basic recursive search)
 =========================
 
-Compiling query "@..*" took 0.016 ms the first time, including approximately 0.022 ms to tokenize the query. Subsequent executions are effectively free due to caching.
-To run pre-compiled query "@..*" on JNode from JSON of size 89556 into took 0.195 +/- 0.208 ms over 40 trials
-Query times (ms): 0.174, 0.147, 0.145, 0.162, 0.15, 0.172, 0.161, 0.149, 1.451, 0.167, 0.159, 0.151, 0.151, 0.151, 0.163, 0.152, 0.151, 0.15, 0.149, 0.146, 0.155, 0.148, 0.152, 0.151, 0.152, 0.152, 0.161, 0.155, 0.154, 0.153, 0.153, 0.154, 0.17, 0.154, 0.156, 0.15, 0.151, 0.499, 0.149, 0.147
+Compiling query "@..*" took 0.014 ms the first time, including approximately 0.018 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+To run pre-compiled query "@..*" on JNode from JSON of size 89556 into took 0.21 +/- 0.248 ms over 40 trials
+Query times (ms): 0.26, 0.235, 0.484, 0.22, 1.712, 0.156, 0.155, 0.167, 0.153, 0.166, 0.15, 0.144, 0.144, 0.153, 0.149, 0.143, 0.144, 0.146, 0.15, 0.163, 0.15, 0.152, 0.153, 0.151, 0.151, 0.162, 0.156, 0.153, 0.153, 0.151, 0.151, 0.161, 0.326, 0.148, 0.148, 0.147, 0.158, 0.148, 0.147, 0.146
 Preview of result: [1850111954, 9318359041, 7974777124, 2670309238, 6958410336, 8050244728, 3799657125, 2612807147, 7785993340, 9842767454, 2257474583, 2736529372, 4821265864, 3302084501, null, Infinity, true, false, true, 0.201077552261751, 0.110978036654776, 0.50917270025261, 0.798199326980627, 0.615212956451379, 0.
 ...
 =========================
@@ -247,8 +253,8 @@ Compiling query "group_by(@, s).*{
 To run pre-compiled query "group_by(@, s).*{
     Hmax: max((@[:].H)..*[is_num(@)][abs(@) < Infinity]),
     min_N: min((@[:].N)..*[is_num(@)][abs(@) < Infinity])
-}" on JNode from JSON of size 89556 into took 0.412 +/- 1.806 ms over 40 trials
-Query times (ms): 0.149, 0.103, 0.101, 0.099, 0.115, 0.101, 0.1, 0.101, 0.101, 0.1, 0.101, 0.1, 0.102, 0.118, 0.103, 0.11, 0.101, 0.1, 0.103, 0.57, 0.12, 0.108, 0.107, 11.68, 0.104, 0.093, 0.093, 0.092, 0.098, 0.114, 0.256, 0.2, 0.105, 0.102, 0.103, 0.102, 0.102, 0.102, 0.104, 0.106
+}" on JNode from JSON of size 89556 into took 0.118 +/- 0.047 ms over 40 trials
+Query times (ms): 0.145, 0.103, 0.101, 0.101, 0.1, 0.118, 0.103, 0.104, 0.101, 0.215, 0.12, 0.102, 0.102, 0.103, 0.151, 0.35, 0.102, 0.101, 0.101, 0.101, 0.125, 0.107, 0.114, 0.105, 0.113, 0.1, 0.101, 0.1, 0.1, 0.1, 0.098, 0.1, 0.099, 0.097, 0.116, 0.098, 0.095, 0.095, 0.095, 0.24
 Preview of result: {"false": {"Hmax": 9703256074.0, "min_N": 0.0395243372266771}, "true": {"Hmax": 9695512197.0, "min_N": 0.0231773915713427}}
 ...
 =========================
@@ -258,12 +264,12 @@ Performance tests for RemesPath (variable assignments and simple aggregations)
 Compiling query "var qmask = @[:].q;
 var nmax_q = max(@[qmask].n);
 var nmax_notq = max(@[not qmask].n);
-ifelse(nmax_q > nmax_notq, `when q=true, nmax = ` + str(nmax_q), `when q=false, nmax= ` + str(nmax_notq))" took 0.094 ms the first time, including approximately 0.084 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+ifelse(nmax_q > nmax_notq, `when q=true, nmax = ` + str(nmax_q), `when q=false, nmax= ` + str(nmax_notq))" took 0.093 ms the first time, including approximately 0.081 ms to tokenize the query. Subsequent executions are effectively free due to caching.
 To run pre-compiled query "var qmask = @[:].q;
 var nmax_q = max(@[qmask].n);
 var nmax_notq = max(@[not qmask].n);
-ifelse(nmax_q > nmax_notq, `when q=true, nmax = ` + str(nmax_q), `when q=false, nmax= ` + str(nmax_notq))" on JNode from JSON of size 89556 into took 0.011 +/- 0.006 ms over 40 trials
-Query times (ms): 0.045, 0.011, 0.01, 0.01, 0.009, 0.01, 0.009, 0.01, 0.01, 0.009, 0.009, 0.01, 0.01, 0.009, 0.01, 0.009, 0.01, 0.01, 0.01, 0.009, 0.01, 0.009, 0.01, 0.009, 0.009, 0.009, 0.01, 0.009, 0.009, 0.009, 0.01, 0.009, 0.009, 0.01, 0.009, 0.009, 0.01, 0.012, 0.012, 0.012
+ifelse(nmax_q > nmax_notq, `when q=true, nmax = ` + str(nmax_q), `when q=false, nmax= ` + str(nmax_notq))" on JNode from JSON of size 89556 into took 0.013 +/- 0.01 ms over 40 trials
+Query times (ms): 0.041, 0.014, 0.013, 0.013, 0.011, 0.013, 0.014, 0.011, 0.009, 0.01, 0.01, 0.011, 0.01, 0.01, 0.011, 0.012, 0.013, 0.012, 0.014, 0.009, 0.011, 0.01, 0.012, 0.065, 0.012, 0.011, 0.01, 0.009, 0.01, 0.009, 0.009, 0.009, 0.01, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009
 Preview of result: "when q=false, nmax= 9830935647.0"
 ...
 =========================
@@ -272,11 +278,11 @@ Performance tests for RemesPath (references to compile-time constant variables)
 
 Compiling query "var X = X;
 var onetwo = j`[1, 2]`;
-@[:]->at(@, X)->at(@, onetwo)" took 0.054 ms the first time, including approximately 0.551 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+@[:]->at(@, X)->at(@, onetwo)" took 0.047 ms the first time, including approximately 0.044 ms to tokenize the query. Subsequent executions are effectively free due to caching.
 To run pre-compiled query "var X = X;
 var onetwo = j`[1, 2]`;
-@[:]->at(@, X)->at(@, onetwo)" on JNode from JSON of size 89556 into took 0.008 +/- 0.003 ms over 40 trials
-Query times (ms): 0.022, 0.008, 0.008, 0.008, 0.008, 0.007, 0.008, 0.007, 0.008, 0.008, 0.008, 0.008, 0.008, 0.007, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.007, 0.008, 0.008, 0.017, 0.008, 0.007, 0.008, 0.007, 0.008, 0.008, 0.008, 0.008, 0.008, 0.007, 0.008, 0.007, 0.008, 0.008, 0.007
+@[:]->at(@, X)->at(@, onetwo)" on JNode from JSON of size 89556 into took 0.01 +/- 0.003 ms over 40 trials
+Query times (ms): 0.024, 0.008, 0.02, 0.011, 0.01, 0.01, 0.01, 0.01, 0.009, 0.01, 0.009, 0.009, 0.01, 0.009, 0.009, 0.009, 0.01, 0.009, 0.009, 0.009, 0.008, 0.009, 0.01, 0.008, 0.007, 0.009, 0.009, 0.01, 0.01, 0.009, 0.009, 0.01, 0.01, 0.009, 0.01, 0.009, 0.009, 0.009, 0.01, 0.009
 Preview of result: [[1695727848, 0.287562638736685], [2126430375, 0.00767794129708177], [5310550656, 0.380769772645687], [2519183283, 0.153176220930558], [6610062385, 0.662996225870666], [987168256, 0.924410189999928], [6615003609, 0.917112691225947], [4465232046, 0.684311931851536], [8654414565, 0.631485392105992], [
 ...
 =========================
@@ -285,29 +291,29 @@ Performance tests for RemesPath (references to variables that are not compile-ti
 
 Compiling query "var X = @->`X`;
 var onetwo = @{1, 2};
-@[:]->at(@, X)->at(@, onetwo)" took 0.05 ms the first time, including approximately 0.048 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+@[:]->at(@, X)->at(@, onetwo)" took 0.057 ms the first time, including approximately 0.068 ms to tokenize the query. Subsequent executions are effectively free due to caching.
 To run pre-compiled query "var X = @->`X`;
 var onetwo = @{1, 2};
-@[:]->at(@, X)->at(@, onetwo)" on JNode from JSON of size 89556 into took 0.01 +/- 0.003 ms over 40 trials
-Query times (ms): 0.026, 0.01, 0.01, 0.009, 0.01, 0.01, 0.009, 0.01, 0.01, 0.009, 0.009, 0.009, 0.009, 0.01, 0.01, 0.009, 0.01, 0.009, 0.009, 0.01, 0.01, 0.009, 0.01, 0.01, 0.009, 0.009, 0.01, 0.009, 0.009, 0.01, 0.009, 0.01, 0.01, 0.009, 0.01, 0.009, 0.01, 0.01, 0.009, 0.009
+@[:]->at(@, X)->at(@, onetwo)" on JNode from JSON of size 89556 into took 0.013 +/- 0.005 ms over 40 trials
+Query times (ms): 0.036, 0.01, 0.01, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.023, 0.01, 0.009, 0.009, 0.011, 0.014, 0.016, 0.014, 0.014, 0.017, 0.015, 0.015, 0.015, 0.014, 0.015, 0.014, 0.014, 0.015, 0.015, 0.016, 0.014
 Preview of result: [[1695727848, 0.287562638736685], [2126430375, 0.00767794129708177], [5310550656, 0.380769772645687], [2519183283, 0.153176220930558], [6610062385, 0.662996225870666], [987168256, 0.924410189999928], [6615003609, 0.917112691225947], [4465232046, 0.684311931851536], [8654414565, 0.631485392105992], [
 ...
 =========================
 Performance tests for RemesPath (simple string mutations)
 =========================
 
-Compiling query "@[:].z = s_sub(@, g, B)" took 0.042 ms the first time, including approximately 0.026 ms to tokenize the query. Subsequent executions are effectively free due to caching.
-To run pre-compiled query "@[:].z = s_sub(@, g, B)" on JNode from JSON of size 89556 into took 0.007 +/- 0.003 ms over 40 trials
-Query times (ms): 0.011, 0.006, 0.006, 0.008, 0.006, 0.006, 0.007, 0.007, 0.005, 0.007, 0.01, 0.008, 0.019, 0.01, 0.006, 0.006, 0.005, 0.005, 0.005, 0.006, 0.006, 0.005, 0.006, 0.006, 0.01, 0.007, 0.005, 0.005, 0.005, 0.005, 0.005, 0.007, 0.005, 0.005, 0.005, 0.006, 0.005, 0.01, 0.005, 0.005
+Compiling query "@[:].z = s_sub(@, g, B)" took 0.031 ms the first time, including approximately 0.026 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+To run pre-compiled query "@[:].z = s_sub(@, g, B)" on JNode from JSON of size 89556 into took 0.007 +/- 0.002 ms over 40 trials
+Query times (ms): 0.013, 0.006, 0.009, 0.011, 0.011, 0.006, 0.006, 0.013, 0.009, 0.006, 0.005, 0.005, 0.005, 0.007, 0.005, 0.005, 0.006, 0.006, 0.005, 0.009, 0.009, 0.009, 0.006, 0.006, 0.006, 0.007, 0.011, 0.006, 0.005, 0.005, 0.005, 0.007, 0.006, 0.006, 0.006, 0.01, 0.005, 0.006, 0.005, 0.005
 Preview of result: [{"A": "Ky'c^g#~)0", "a": 1850111954, "b": 9318359041, "B": "Oyi:/ xxe2", "C": "sKCSa_^7Gg", "c": 7974777124, "d": 2670309238, "D": "0d_K)HmX!.", "E": ".uM*Z{0EJ_", "e": 6958410336, "f": 8050244728, "F": "1%SG_A!xB\t", "g": 3799657125, "G": "il1^k\\\nat*", "H": {"a": 6079042826, "b": 7292804611, "c"
 ...
 =========================
 Performance tests for RemesPath (simple number mutations)
 =========================
 
-Compiling query "@[:].x = ifelse(@ < 0.5, @ + 3, @ - 3)" took 0.046 ms the first time, including approximately 0.043 ms to tokenize the query. Subsequent executions are effectively free due to caching.
-To run pre-compiled query "@[:].x = ifelse(@ < 0.5, @ + 3, @ - 3)" on JNode from JSON of size 89556 into took 0.011 +/- 0.002 ms over 40 trials
-Query times (ms): 0.018, 0.01, 0.01, 0.01, 0.009, 0.013, 0.01, 0.011, 0.01, 0.014, 0.012, 0.01, 0.01, 0.015, 0.01, 0.01, 0.01, 0.01, 0.01, 0.012, 0.01, 0.01, 0.01, 0.018, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.011, 0.011, 0.01, 0.01, 0.013, 0.01, 0.013, 0.01, 0.01, 0.01
+Compiling query "@[:].x = ifelse(@ < 0.5, @ + 3, @ - 3)" took 0.045 ms the first time, including approximately 0.044 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+To run pre-compiled query "@[:].x = ifelse(@ < 0.5, @ + 3, @ - 3)" on JNode from JSON of size 89556 into took 0.013 +/- 0.007 ms over 40 trials
+Query times (ms): 0.019, 0.012, 0.018, 0.01, 0.01, 0.016, 0.018, 0.015, 0.01, 0.01, 0.009, 0.01, 0.01, 0.012, 0.01, 0.01, 0.01, 0.014, 0.03, 0.015, 0.013, 0.01, 0.01, 0.016, 0.01, 0.01, 0.012, 0.012, 0.01, 0.01, 0.009, 0.017, 0.046, 0.016, 0.013, 0.01, 0.01, 0.01, 0.009, 0.009
 Preview of result: [{"A": "Ky'c^g#~)0", "a": 1850111954, "b": 9318359041, "B": "Oyi:/ xxe2", "C": "sKCSa_^7Gg", "c": 7974777124, "d": 2670309238, "D": "0d_K)HmX!.", "E": ".uM*Z{0EJ_", "e": 6958410336, "f": 8050244728, "F": "1%SG_A!xB\t", "g": 3799657125, "G": "il1^k\\\nat*", "H": {"a": 6079042826, "b": 7292804611, "c"
 ...
 =========================
@@ -317,55 +323,56 @@ Performance tests for RemesPath (mutations with a for loop)
 Compiling query "var xhalf = @[:].x < 0.5;
 for lx = zip(@[:].l, xhalf);
     lx[0] = ifelse(lx[1], foo, bar);
-end for;" took 0.098 ms the first time, including approximately 0.072 ms to tokenize the query. Subsequent executions are effectively free due to caching.
+end for;" took 0.085 ms the first time, including approximately 0.08 ms to tokenize the query. Subsequent executions are effectively free due to caching.
 To run pre-compiled query "var xhalf = @[:].x < 0.5;
 for lx = zip(@[:].l, xhalf);
     lx[0] = ifelse(lx[1], foo, bar);
-end for;" on JNode from JSON of size 89556 into took 0.024 +/- 0.008 ms over 40 trials
-Query times (ms): 0.036, 0.022, 0.025, 0.021, 0.021, 0.021, 0.022, 0.03, 0.021, 0.021, 0.021, 0.024, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.067, 0.023, 0.023, 0.021, 0.021, 0.02, 0.021, 0.02, 0.02, 0.02, 0.034, 0.022, 0.021, 0.02, 0.022, 0.022, 0.021, 0.02, 0.02, 0.02, 0.04, 0.029
+end for;" on JNode from JSON of size 89556 into took 0.049 +/- 0.155 ms over 40 trials
+Query times (ms): 0.038, 0.022, 0.021, 0.021, 0.021, 0.028, 0.021, 0.022, 0.024, 0.021, 0.024, 0.022, 0.022, 0.021, 0.021, 0.02, 0.021, 0.023, 0.023, 0.02, 0.02, 0.029, 0.022, 0.022, 0.02, 0.031, 0.021, 0.02, 0.02, 0.101, 1.013, 0.023, 0.021, 0.021, 0.021, 0.021, 0.021, 0.021, 0.024, 0.02
 Preview of result: [["bar", false], ["bar", false], ["foo", true], ["foo", true], ["foo", true], ["foo", true], ["foo", true], ["bar", false], ["bar", false], ["bar", false], ["foo", true], ["foo", true], ["bar", false], ["bar", false], ["foo", true], ["bar", false], ["bar", false], ["bar", false], ["foo", true], ["ba
 ...
 =========================
 Testing performance and correctness of parsing and dumping arrays of non-integer numbers
 =========================
 
-To parse arrays of 5500 non-integer numbers (representative length = 105612, representative example preview: "[-339.17869e-53, -16.3225804456e-95, 9848.12036986714, -57611.28475085e23, 45.338559372, 57.26233272761, 8.000147e26, -22638370.7891260, -5364.1145240684146, -60704088.3672954791e67, 96217014.15939321...") took 1.258 +/- 0.209 ms over 40 trials
+To parse arrays of 5500 non-integer numbers (representative length = 105598, representative example preview: "[-13733.495760982e47, 1393.789, 160732651.737373877146052006e8, -566.0, 10104.92943, 34355.2290545817e-31, -80.652280, 37212.46370140e-92, 704.6, 9323187.1e28, -39989.225427741021005403, -438.0, 41426...") took 1.263 +/- 0.209 ms over 40 trials
 Times to parse (ms): 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-To re-compress (convert back to minimal JSON strings) the arrays made from parsing those strings took 3.959 +/- 0.269 ms over 40 trials
-Times to re-compress (ms): 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 4, 4, 3, 3, 4, 3, 4, 3, 3, 3, 3, 3, 3, 4, 3, 4, 3
-Representative example of result of re-compression = "[-3.3917869E-51, -1.63225804456E-94, 9848.12036986714, -5.761128475085E+27, 45.338559372, 57.26233272761, 8.000147E+26, -22638370.789126, -5364.1145240684145, -6.0704088367295477E+74, 9.62170141593932..."
+To re-compress (convert back to minimal JSON strings) the arrays made from parsing those strings took 3.974 +/- 0.296 ms over 40 trials
+Times to re-compress (ms): 4, 3, 3, 3, 4, 3, 3, 3, 3, 3, 4, 5, 3, 3, 3, 4, 3, 3, 4, 3, 3, 3, 3, 4, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 4
+FAIL: The following 1 double (out of 220000 total) did not round-trip:
+-7.8093782198440005E+90
 =========================
 Testing performance of JSON compression and pretty-printing
 =========================
 
 Preview of json: [{"A": "Ky'c^g#~)0", "a": 1850111954, "b": 9318359041, "B": "Oyi:/ xxe2", "C": "sKCSa_^7Gg", "c": 7974777124, "d": 2670309238, "D": "0d_K)HmX!.", "E": ".uM*Z{0EJ_", "e": 6958410336, "f": 8050244728, "F": "1%SG_A!xB\t", "g": 3799657125, "G": "il1^k\\\nat*", "H": {"a": 6079042826, "b": 7292804611, "c"
 ...
-To compress JNode from JSON string of 89556 took 2.2 +/- 0.273 ms over 64 trials (minimal whitespace, sortKeys=TRUE)
-To compress JNode from JSON string of 89556 took 1.274 +/- 1.516 ms over 64 trials (minimal whitespace, sortKeys=FALSE)
-To Google-style pretty-print JNode from JSON string of 89556 took 2.348 +/- 0.197 ms over 64 trials (sortKeys=true, indent=4)
-To Whitesmith-style pretty-print JNode from JSON string of 89556 took 2.354 +/- 0.344 ms over 64 trials (sortKeys=true, indent=4)
-To PPrint-style pretty-print JNode from JSON string of 89556 took 3.342 +/- 0.252 ms over 64 trials (sortKeys=true, indent=4)
+To compress JNode from JSON string of 89556 took 2.227 +/- 0.287 ms over 64 trials (minimal whitespace, sortKeys=TRUE)
+To compress JNode from JSON string of 89556 took 1.195 +/- 1.028 ms over 64 trials (minimal whitespace, sortKeys=FALSE)
+To Google-style pretty-print JNode from JSON string of 89556 took 2.358 +/- 0.275 ms over 64 trials (sortKeys=true, indent=4)
+To Whitesmith-style pretty-print JNode from JSON string of 89556 took 2.35 +/- 0.228 ms over 64 trials (sortKeys=true, indent=4)
+To PPrint-style pretty-print JNode from JSON string of 89556 took 3.413 +/- 0.412 ms over 64 trials (sortKeys=true, indent=4)
 =========================
 Testing performance of JsonSchemaValidator and random JSON creation
 =========================
 
-To create a random set of JSON from file at path C:\Program Files\Notepad++ 8p9p9\plugins\JsonTools\testfiles\tweet_schema.json of size 149140 (array of 15 items) based on the matching schema took 2.572 +/- 1.512 ms over 25 trials
-To compile the schema to a validation function took 0.277 +/- 0.531 ms over 25 trials
-To validate JSON of size 149140 (array of 15 items) based on the compiled schema took 0.655 +/- 0.733 ms over 25 trials
+To create a random set of JSON from file at path C:\Program Files\Notepad++\plugins\JsonTools\testfiles\tweet_schema.json of size 146533 (array of 15 items) based on the matching schema took 2.829 +/- 1.41 ms over 25 trials
+To compile the schema to a validation function took 0.214 +/- 0.43 ms over 25 trials
+To validate JSON of size 146533 (array of 15 items) based on the compiled schema took 0.533 +/- 0.093 ms over 25 trials
 =========================
 Testing performance of random JSON from schema with patterns and patternProperties
 =========================
 
-To create a random set of JSON from string (see TestRunner.cs) of size 28101 (array of 120 items) based on the matching schema took 0.545 +/- 0.173 ms over 25 trials
-To compile the schema to a validation function took 0.235 +/- 0.366 ms over 25 trials
-To validate JSON of size 28101 (array of 120 items) based on the compiled schema took 5.825 +/- 0.379 ms over 25 trials
+To create a random set of JSON from string (see TestRunner.cs) of size 26555 (array of 120 items) based on the matching schema took 0.682 +/- 0.383 ms over 25 trials
+To compile the schema to a validation function took 0.163 +/- 0.032 ms over 25 trials
+To validate JSON of size 26555 (array of 120 items) based on the compiled schema took 5.932 +/- 0.316 ms over 25 trials
 =========================
 Testing performance of random JSON from schema *ignoring* patterns and patternProperties
 =========================
 
-To create a random set of JSON from string (see TestRunner.cs) of size 6284 (array of 120 items) based on the matching schema took 0.287 +/- 0.274 ms over 25 trials
-To compile the schema to a validation function took 0.129 +/- 0.022 ms over 25 trials
-To validate JSON of size 6284 (array of 120 items) based on the compiled schema took 3.381 +/- 0.317 ms over 25 trials
+To create a random set of JSON from string (see TestRunner.cs) of size 6658 (array of 120 items) based on the matching schema took 0.215 +/- 0.03 ms over 25 trials
+To compile the schema to a validation function took 0.219 +/- 0.384 ms over 25 trials
+To validate JSON of size 6658 (array of 120 items) based on the compiled schema took 3.415 +/- 0.158 ms over 25 trials
 =========================
 Testing JSON grepper's API request tool
 =========================
