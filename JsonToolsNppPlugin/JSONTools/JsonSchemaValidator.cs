@@ -125,6 +125,11 @@ namespace JSON_Tools.JSON_Tools
                 var key = (string)keywords["key"];
                 msg = JsonLint.TryTranslateWithOneParam(translated, problemType, "Key \"{0}\" didn't match additionalProperties schema", key);
                 break;
+            case JsonLintType.SCHEMA_NOTEQ_CONST:
+                var constNode = (JNode)keywords["const"];
+                var found = (JNode)keywords["found"];
+                msg = JsonLint.TryTranslateWithTwoParams(translated, JsonLintType.SCHEMA_NOTEQ_CONST, "found value {0}, but expected exactly {1}", found.ToString(), constNode.ToString());
+                break;
             default: throw new ArgumentException($"Unknown validation problem type {problemType}");
             }
             return new JsonLint(JsonLintType.SCHEMA_TYPE_MISMATCH, position, '\x00', msg);
@@ -278,12 +283,33 @@ namespace JSON_Tools.JSON_Tools
                     );
                 };
             }
+            if (schema.children.TryGetValue("const", out JNode constNode))
+            {
+                return (json, lints) =>
+                {
+                    if (!constNode.TryEquals(json, out _))
+                    {
+                        AppendValidationProblem(
+                            JsonLintType.SCHEMA_NOTEQ_CONST,
+                            new Dictionary<string, object>
+                            {
+                                { "found", json },
+                                { "const", constNode }
+                            },
+                            json.position,
+                            lints,
+                            maxLintCount,
+                            translated
+                        );
+                    }
+                };
+            }
             if (!schema.children.TryGetValue("type", out JNode type))
             {
                 // an anyOf array of allowable schemas
                 if (!schema.children.TryGetValue("anyOf", out JNode anyOf))
                 {
-                    throw new SchemaValidationException("Each schema must have one of the '$ref', 'anyOf', 'type', or 'enum' keywords.");
+                    throw new SchemaValidationException("Each schema must have one of the '$ref', 'anyOf', 'type', 'const', or 'enum' keywords.");
                 }
                 var subValidators = ((JArray)anyOf).children
                     .Select((subschema) => CompileValidationHelperFunc(subschema, definitions, recursions, maxLintCount, translated))

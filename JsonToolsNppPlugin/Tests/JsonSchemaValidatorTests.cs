@@ -124,6 +124,18 @@ namespace JSON_Tools.Tests
                 "\"contains\": {\"type\": \"string\"}," +
                 "\"minContains\": 2, \"maxContains\": 4" +
             "}";
+            string constSchema = "{\"type\": \"object\",\r\n" +
+            "    \"properties\": {\r\n" +
+            "        \"a\": {\"const\": false},\r\n" +
+            "        \"b\": {\"const\": 1},\r\n" +
+            "        \"c\": {\"const\": null},\r\n" +
+            "        \"d\": {\"const\": 1.5},\r\n" +
+            "        \"e\": {\"const\": \"foo\"},\r\n" +
+            "        \"f\": {\"const\": [false, -1]},\r\n" +
+            "        \"g\": {\"const\": {\"a\": {\"c\": -100.5}}}\r\n" +
+            "    },\r\n" +
+            "    \"required\": [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\"]\r\n" +
+            "}";
             var testcases = new List<SchemaValidatesJson>
             {
                 /********
@@ -975,6 +987,54 @@ namespace JSON_Tools.Tests
                 ),
                 new SchemaValidatesJson( // minLength and maxLength are fine but pattern isn't
                     "\"abc\"", "{\"type\": \"string\", \"pattern\": \"z\", \"minLength\": 2, \"maxLength\": 4}", false
+                ),
+                /*********************
+                 * "const" keyword
+                *********************/
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": 1, \"c\": null, \"d\": 1.5, \"e\": \"foo\", \"f\": [false, -1], \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    true
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": true, \"b\": 1, \"c\": null, \"d\": 1.5, \"e\": \"foo\", \"f\": [false, -1], \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": [\"a\"], \"c\": null, \"d\": 1.5, \"e\": \"foo\", \"f\": [false, -1], \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": 1, \"c\": 2, \"d\": 1.5, \"e\": \"foo\", \"f\": [false, -1], \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": 1, \"c\": null, \"d\": 2.5, \"e\": \"foo\", \"f\": [false, -1], \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": 1, \"c\": null, \"d\": 1.5, \"e\": \"re\", \"f\": [false, -1], \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": 1, \"c\": null, \"d\": 1.5, \"e\": \"foo\", \"f\": [false], \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": 1, \"c\": null, \"d\": 1.5, \"e\": \"foo\", \"f\": 1, \"g\": {\"a\": {\"c\": -100.5}}}",
+                    constSchema,
+                    false
+                ),
+                new SchemaValidatesJson(
+                    "{\"a\": false, \"b\": 1, \"c\": null, \"d\": 1.5, \"e\": \"foo\", \"f\": [false, -1], \"g\": {\"a\": null}}",
+                    constSchema,
+                    false
                 ),
             };
             string randomTweetText = null, tweetSchemaText = null, badRandomTweetText = null;

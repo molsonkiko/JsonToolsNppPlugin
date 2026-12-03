@@ -3,7 +3,8 @@
         "a": 3,
         "d7": 0,
         "0xbacDEF = PASS\tqa": "baz j_jrkejjke_.baz",
-        "addkey1": "g1"
+        "addkey1": "g1",
+        "g": [1]
     },
     {
         "a": 1.5,
@@ -21,6 +22,7 @@
             }
         ],
         "e": "fg",
+        "f": "fval",
         "0xA7Edcb = PASS\tffbec": "bar\n\f\ndkk348653_4jj.bar"
     },
     {
@@ -34,7 +36,9 @@
                 }
             }
         ],
-        "d3": -5
+        "d3": -5,
+        "f": "fval",
+        "g": [1]
     },
     {
         "a": 2,

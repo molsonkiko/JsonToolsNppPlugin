@@ -87,7 +87,9 @@
                 "type": "string",
                 "minLength": 2,
                 "maxLength": 3
-            }
+            },
+            "f": {"const": "fval"},
+            "g": {"const": [1]}
         },
         "required": [
             "a"

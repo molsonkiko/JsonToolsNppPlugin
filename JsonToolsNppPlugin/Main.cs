@@ -2263,12 +2263,20 @@ namespace Kbg.NppPluginNET
     internal class SchemaCache
     {
         LruCache<string, JsonSchemaValidator.ValidationFunc> cache;
+        /// <summary>
+        /// it's annoying for the user to be repeatedly notified that a schema doesn't compile,
+        /// so we'll cache the full text of schemas (below a certain size) that fail to compile
+        /// and not notify the user if we hit the cache.
+        /// </summary>
+        LruCache<string, int> badFileTextCache;
         Dictionary<string, DateTime> lastRetrieved;
         private object cacheLock;
+        private const int MAX_BAD_TEXT_LENGTH_TO_CACHE = 200_000;
 
         public SchemaCache(int capacity)
         {
             cache = new LruCache<string, JsonSchemaValidator.ValidationFunc>(capacity);
+            badFileTextCache = new LruCache<string, int>(32);
             lastRetrieved = new Dictionary<string, DateTime>();
             cacheLock = new object();
         }
@@ -2305,6 +2313,15 @@ namespace Kbg.NppPluginNET
             }
             catch (Exception ex)
             {
+                if (schemaText.Length < MAX_BAD_TEXT_LENGTH_TO_CACHE)
+                {
+                    if (badFileTextCache.ContainsKey(schemaText))
+                        return false;
+                    lock (cacheLock)
+                    {
+                        badFileTextCache[schemaText] = 0;
+                    }
+                }
                 Translator.ShowTranslatedMessageBox(
                     "While trying to parse the schema at path {0}, the following error occurred:\r\n{1}",
                     "Error while trying to parse schema",
@@ -2332,6 +2349,12 @@ namespace Kbg.NppPluginNET
                 }
                 catch (Exception ex)
                 {
+                    if (schemaText.Length < MAX_BAD_TEXT_LENGTH_TO_CACHE)
+                    {
+                        if (badFileTextCache.ContainsKey(schemaText))
+                            return false;
+                        badFileTextCache[schemaText] = 0;
+                    }
                     Translator.ShowTranslatedMessageBox(
                         "While compiling schema for file \"{0}\", got exception:\r\n{1}",
                         "Error while compiling JSON schema",

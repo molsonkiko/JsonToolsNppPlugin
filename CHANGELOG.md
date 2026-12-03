@@ -55,17 +55,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Issue where, in a fresh install of JsonTools, the TreeViewer's width is too narrow.
     - Because of arcane interactions between WinForms and Notepad++, changing the width of the TreeViewer programmatically doesn't affect the width of the docking form that the user sees.
 
-## [8.6.1] - (UNRELEASED) YYYY-MM-DD
+## [8.7.0] - (UNRELEASED) YYYY-MM-DD
 
 ### Added
 
-1. Support for [JSON schema validation](/docs/README.md#validating-json-against-json-schema) of `additionalProperties` keyword
+1. Support for [JSON schema validation](/docs/README.md#validating-json-against-json-schema) of `additionalProperties` and `const` keywords
 2. RemesPath [`s_index` function](/docs/RemesPath.md#vectorized-functions) to find the location of the first index of a substring or regex in another string.
 
 ### Fixed
 
 1. Greatly improved the algorithm for laying out forms after translation. Now all the text in every control of every form should be fully visible, no matter what language it's translated into.
 2. Notepad++ version string now should display correctly for all versions of Notepad++. Previously there were weird issues like version 8.9.8.1 being displayed as 8.98.1.
+3. Added caching of the text of JSON schemas that didn't compile. This way, if you're using [s`schemasToFnamePatterns.json`](/docs/README.md#automatic-validation-of-json-against-json-schema) and one of the schemas doesn't compile, you'll only see one message alerting you to this fact until you edit the schema and re-save `schemasToFnamePatterns.json`.
 
 ## [8.6.0] - 2026-10-26
 
